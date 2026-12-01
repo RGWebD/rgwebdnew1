@@ -67,3 +67,4 @@ CLIENTS = [
 ]
 
 GROUPS = ["Legal & professional","Home services","Outdoor & build","Auto & transport","Food, venues & retail"]
+NOEMBED = set()  # client sites that refuse framing (checked 2026-12-01: none send X-Frame-Options/CSP frame-ancestors)

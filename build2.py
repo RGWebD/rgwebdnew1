@@ -48,7 +48,8 @@ def home():
         return items + dup
     inds = sorted(rows, key=lambda r: r["ind"])
     opts = "".join(f'<option value="{r["k"]}"{" selected" if r["k"]=="roofing" else ""}>{E(r["ind"])}</option>' for r in inds)
-    inddata = json.dumps({r["k"]:{"ind":r["ind"],"aud":r["aud"],"pitch":r["pitch"],"page":"@/"+r["page"]+"/","demo":r["demo"],"m":"@/assets/work/"+r["k"]+"-m.webp"} for r in rows})
+    inddata = json.dumps({r["k"]:{"ind":r["ind"],"aud":r["aud"],"biz":r["biz"],"city":r["city"],"pitch":r["pitch"],"page":"@/"+r["page"]+"/","demo":r["demo"],"m":"@/assets/work/"+r["k"]+"-m.webp","d":"@/assets/work/"+r["k"]+"-d.webp"} for r in rows})
+    first = [r for r in rows if r["k"]=="roofing"][0]
     featured = [r for r in rows if r["k"] in ("roofing","hvac","mobile-mechanic","barbershop","wedding-venue","law-firm")]
     band = "".join(f'<span class="it">{t}</span>' for t in ["Free website preview","Pay only when it's live","Websites you own","No monthly fees required","Flat rate from $300","Google & Apple Maps SEO","Open 24/7","Orange Park, FL"])
     body = f'''<section class="hero"><canvas class="stars" aria-hidden="true"></canvas><div class="wrap">
@@ -61,9 +62,12 @@ def home():
 <div class="band" aria-hidden="true"><div class="row">{band}{band}</div></div>
 
 <section class="sec" id="find"><div class="wrap"><div class="finder">
-<div data-r><span class="kick">Find your industry</span><h2>See a site built for a business <span class="gt">like yours.</span></h2><p class="lead">Pick your trade. You'll see a real concept preview for that industry, the kind of site Reese builds, and what it should do for you.</p>
-<div class="chips" style="margin-top:22px">{"".join(f'<a class="chip" href="@/{r["page"]}/">{E(r["ind"])}</a>' for r in featured)}<a class="chip" href="@/work/">All {len(rows)} →</a></div></div>
-<div class="fbox" data-r><label for="finder">What kind of business do you run?</label><div class="sel"><select id="finder">{opts}</select></div><div class="fres" id="fres" aria-live="polite"></div></div>
+<div data-r><span class="kick">Find your industry</span><h2>Try a site built for a business <span class="gt">like yours.</span></h2><p class="lead">Pick your trade and the real demo loads right here. Scroll it, tap it, click around. It's a live website, not a picture.</p>
+<div class="fbox"><label for="finder">What kind of business do you run?</label><div class="sel"><select id="finder">{opts}</select></div>
+<div class="chips" style="margin-top:16px">{"".join(f'<button type="button" class="chip" data-pick="{r["k"]}" aria-pressed="{str(r["k"]=="roofing").lower()}">{E(r["ind"])}</button>' for r in featured)}<a class="chip" href="@/work/">All {len(rows)} →</a></div>
+<div class="fres" id="fres" aria-live="polite"><span class="tag cp">Concept preview</span><h3 id="fres-h">Websites for {E(first["aud"])}</h3><p id="fres-p">{E(first["pitch"])}</p><p class="fres-b" id="fres-b">Demo: <b>{E(first["biz"])}</b>, {E(first["city"])}</p>
+<div class="ctas"><a class="btn pr sm" id="fres-page" href="@/{first["page"]}/">See the {E(first["ind"].lower())} page</a><button class="btn gh sm" type="button" id="fres-expand">⤢ Open live demo</button></div></div></div></div>
+<div class="fwin" data-r>{lw(first["demo"], first["k"], first["biz"], mode="phone", cls="lw-fin")}</div>
 <script type="application/json" id="inddata">{inddata}</script></div></div></section>
 
 <section class="sec" style="padding-top:20px"><div class="wrap"><div class="launch">

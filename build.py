@@ -67,8 +67,8 @@ def page(path, title, desc, body, active="", ld=None, boot=False, depth=None):
 <meta name="theme-color" content="#07060e"><link rel="icon" href="@/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="@/assets/favicon-32.png"><link rel="apple-touch-icon" href="@/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:opsz,wght@9..40,400..700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="@/assets/styles.css?v=1"><script type="application/ld+json">{json.dumps({"@context":"https://schema.org","@graph":graph},ensure_ascii=False)}</script></head>
-<body>{boot_html}{header(active)}<main id="main">{body}</main>{footer()}<script src="@/assets/script.js?v=1" defer></script></body></html>'''
+<link rel="stylesheet" href="@/assets/styles.css?v=2"><script type="application/ld+json">{json.dumps({"@context":"https://schema.org","@graph":graph},ensure_ascii=False)}</script></head>
+<body>{boot_html}{header(active)}<main id="main">{body}</main>{footer()}{MODAL}<script src="@/assets/script.js?v=2" defer></script></body></html>'''
     d = path.count("/") if depth is None else depth
     pre = "../"*d
     doc = doc.replace('"@/', '"' + (pre or "./")).replace("'@/", "'" + (pre or "./"))
@@ -94,7 +94,7 @@ def card(r, live=False):
     return f'''<article class="card"{data}><div class="viz"><div class="dk"><i></i><img src="@/assets/work/{pre}{r["k"]}-d.webp" alt="Desktop screenshot of the {E(r["biz"])} website" width="960" height="600" loading="lazy" decoding="async"></div><div class="mb"><img src="@/assets/work/{pre}{r["k"]}-m.webp" alt="" width="390" height="844" loading="lazy" decoding="async"></div>{tag}</div>
 <div class="bd"><span class="ind">{E(r["ind"])}</span><h3>{E(r["biz"])}</h3><span class="loc">{E(r["city"])}</span><div class="lk">{links}</div></div></article>'''
 
-CL = [dict(k=k,biz=n,city=c,ind=c,blurb=b,demo=u,dom=dm) for k,n,c,b,u,dm in CLIENTS]
+CL = [dict(k=k,biz=n,city=c,ind=c,blurb=b,demo=u,dom=dm,embed=(k not in NOEMBED)) for k,n,c,b,u,dm in CLIENTS]
 def ccard(c):
     return f'''<article class="card"><div class="viz"><div class="dk"><i></i><img src="@/assets/work/client-{c["k"]}-d.webp" alt="Desktop screenshot of {E(c["biz"])}" width="960" height="600" loading="lazy" decoding="async"></div><div class="mb"><img src="@/assets/work/client-{c["k"]}-m.webp" alt="" width="390" height="844" loading="lazy" decoding="async"></div><span class="tag live">Live client site</span></div>
 <div class="bd"><span class="ind">{E(c["city"])}</span><h3>{E(c["biz"])}</h3><span class="loc">{E(c["blurb"])}</span><div class="lk"><a href="{c["demo"]}" target="_blank" rel="noopener">{E(c["dom"])} ↗</a></div></div></article>'''
@@ -122,6 +122,36 @@ def preview_form(fid="preview"):
 <p class="err" role="alert" aria-live="assertive"></p>
 <div class="acts"><button class="btn pr" type="submit">{ICON["msg"]}Text my request to Reese</button><button class="btn gh" type="button" data-mail>{ICON["mail"]}Email it instead</button></div>
 <small id="{fid}-note">Tapping a button opens your phone's texting app or your email with everything filled in. Just hit send. Nothing is stored on this site. Rather talk? Call <a href="tel:{TEL}">{PHONE}</a>, open 24/7.</small></form>'''
+
+def host(u): return re.sub(r'^https?://','',u).rstrip('/')
+def lw(src, k, title, mode="desktop", mini=False, client=False, cls=""):
+    pre = "client-" if client else ""
+    bar = "" if mini else f'''<div class="lw-bar"><span class="lw-dots" aria-hidden="true"></span><span class="lw-url" title="{E(src)}">{E(host(src))}</span><div class="lw-tog" role="group" aria-label="Preview size"><button type="button" data-m="desktop" aria-pressed="{str(mode=="desktop").lower()}">Desktop</button><button type="button" data-m="phone" aria-pressed="{str(mode=="phone").lower()}">Phone</button></div><a class="lw-open" href="{src}" target="_blank" rel="noopener">Open full site ↗</a></div>'''
+    return f'''<div class="lw {cls}" data-src="{src}" data-title="{E(title)}" data-mode="{mode}"{" data-mini" if mini else ""}>{bar}<div class="lw-stage"><div class="lw-box"><div class="lw-vp"><img class="lw-pd" src="@/assets/work/{pre}{k}-d.webp" alt="" width="960" height="600" loading="lazy" decoding="async"><img class="lw-pm" src="@/assets/work/{pre}{k}-m.webp" alt="" width="390" height="844" loading="lazy" decoding="async">{"" if mini else '<button class="lw-try" type="button">▶ Try it live</button>'}<span class="lw-load" aria-hidden="true">Loading live site…</span></div></div></div></div>'''
+
+def _viz(k, biz):
+    return f'<div class="dk"><i></i><img src="@/assets/work/{k}-d.webp" alt="Desktop screenshot of the {E(biz)} website" width="960" height="600" loading="lazy" decoding="async"></div><div class="mb"><img src="@/assets/work/{k}-m.webp" alt="" width="390" height="844" loading="lazy" decoding="async"></div>'
+def _mattrs(src, k, biz, tag, page="", aud=""):
+    return f'data-modal="{src}" data-k="{k}" data-title="{E(biz)}" data-tag="{tag}"' + (f' data-page="@/{page}/" data-aud="{E(aud)}"' if page else "")
+
+def card(r, live=False):
+    s = E(f'{r["ind"]} {r["biz"]} {r["city"]} {r.get("aud","")}'.lower())
+    m = _mattrs(r["demo"], r["k"], r["biz"], "cp", r["page"], r["aud"])
+    return f'''<article class="card" data-grp="{r["gi"]}" data-ind="{r["k"]}" data-s="{s}"><div class="viz">{_viz(r["k"], r["biz"])}<button class="viz-open" type="button" {m} aria-label="Open the {E(r["biz"])} concept preview live"><span>▶ Try it live</span></button><span class="tag cp">Concept preview</span></div>
+<div class="bd"><span class="ind">{E(r["ind"])}</span><h3>{E(r["biz"])}</h3><span class="loc">{E(r["city"])}</span><div class="lk"><button class="lkb" type="button" {m}>Open demo ⤢</button><a class="u" href="@/{r["page"]}/">Websites for {E(r["aud"].lower())}</a></div></div></article>'''
+
+def ccard(c):
+    k = "client-" + c["k"]
+    if c.get("embed"):
+        m = _mattrs(c["demo"], k, c["biz"], "live")
+        ov = f'<button class="viz-open" type="button" {m} aria-label="Open the {E(c["biz"])} site live"><span>▶ Try it live</span></button>'
+        lk = f'<button class="lkb" type="button" {m}>Open site ⤢</button><a class="u" href="{c["demo"]}" target="_blank" rel="noopener">{E(c["dom"])} ↗</a>'
+    else:
+        ov = ""; lk = f'<a href="{c["demo"]}" target="_blank" rel="noopener">{E(c["dom"])} ↗</a>'
+    return f'''<article class="card"><div class="viz">{_viz(k, c["biz"])}{ov}<span class="tag live">Live client site</span></div>
+<div class="bd"><span class="ind">{E(c["city"])}</span><h3>{E(c["biz"])}</h3><span class="loc">{E(c["blurb"])}</span><div class="lk">{lk}</div></div></article>'''
+
+MODAL = '''<div class="lwm" id="lwm" role="dialog" aria-modal="true" aria-labelledby="lwm-t" hidden><div class="lwm-in"><div class="lwm-hd"><div><span class="lwm-tag"></span><h2 id="lwm-t"></h2></div><div class="lwm-acts"><a class="btn gh sm lwm-page" href="#">See the industry page</a><button class="lwm-x" type="button" aria-label="Close live preview">✕</button></div></div><div class="lwm-body"></div></div></div>'''
 FAQ = [
  ("How much does a website cost?","Our Starter Website is $300 flat rate and provides a professional single-page website. Our AI SEO + AEO Website is $500 flat rate and adds words and structure designed to help search engines and answer engines understand your business. Websites are yours to own, and ongoing growth services are optional."),
  ("Can I see a website preview before paying?","Yes. RGWebD offers a free website preview, with payment due only when your domain goes live."),
@@ -172,7 +202,8 @@ def home():
         return items + dup
     inds = sorted(rows, key=lambda r: r["ind"])
     opts = "".join(f'<option value="{r["k"]}"{" selected" if r["k"]=="roofing" else ""}>{E(r["ind"])}</option>' for r in inds)
-    inddata = json.dumps({r["k"]:{"ind":r["ind"],"aud":r["aud"],"pitch":r["pitch"],"page":"@/"+r["page"]+"/","demo":r["demo"],"m":"@/assets/work/"+r["k"]+"-m.webp"} for r in rows})
+    inddata = json.dumps({r["k"]:{"ind":r["ind"],"aud":r["aud"],"biz":r["biz"],"city":r["city"],"pitch":r["pitch"],"page":"@/"+r["page"]+"/","demo":r["demo"],"m":"@/assets/work/"+r["k"]+"-m.webp","d":"@/assets/work/"+r["k"]+"-d.webp"} for r in rows})
+    first = [r for r in rows if r["k"]=="roofing"][0]
     featured = [r for r in rows if r["k"] in ("roofing","hvac","mobile-mechanic","barbershop","wedding-venue","law-firm")]
     band = "".join(f'<span class="it">{t}</span>' for t in ["Free website preview","Pay only when it's live","Websites you own","No monthly fees required","Flat rate from $300","Google & Apple Maps SEO","Open 24/7","Orange Park, FL"])
     body = f'''<section class="hero"><canvas class="stars" aria-hidden="true"></canvas><div class="wrap">
@@ -185,9 +216,12 @@ def home():
 <div class="band" aria-hidden="true"><div class="row">{band}{band}</div></div>
 
 <section class="sec" id="find"><div class="wrap"><div class="finder">
-<div data-r><span class="kick">Find your industry</span><h2>See a site built for a business <span class="gt">like yours.</span></h2><p class="lead">Pick your trade. You'll see a real concept preview for that industry, the kind of site Reese builds, and what it should do for you.</p>
-<div class="chips" style="margin-top:22px">{"".join(f'<a class="chip" href="@/{r["page"]}/">{E(r["ind"])}</a>' for r in featured)}<a class="chip" href="@/work/">All {len(rows)} →</a></div></div>
-<div class="fbox" data-r><label for="finder">What kind of business do you run?</label><div class="sel"><select id="finder">{opts}</select></div><div class="fres" id="fres" aria-live="polite"></div></div>
+<div data-r><span class="kick">Find your industry</span><h2>Try a site built for a business <span class="gt">like yours.</span></h2><p class="lead">Pick your trade and the real demo loads right here. Scroll it, tap it, click around. It's a live website, not a picture.</p>
+<div class="fbox"><label for="finder">What kind of business do you run?</label><div class="sel"><select id="finder">{opts}</select></div>
+<div class="chips" style="margin-top:16px">{"".join(f'<button type="button" class="chip" data-pick="{r["k"]}" aria-pressed="{str(r["k"]=="roofing").lower()}">{E(r["ind"])}</button>' for r in featured)}<a class="chip" href="@/work/">All {len(rows)} →</a></div>
+<div class="fres" id="fres" aria-live="polite"><span class="tag cp">Concept preview</span><h3 id="fres-h">Websites for {E(first["aud"])}</h3><p id="fres-p">{E(first["pitch"])}</p><p class="fres-b" id="fres-b">Demo: <b>{E(first["biz"])}</b>, {E(first["city"])}</p>
+<div class="ctas"><a class="btn pr sm" id="fres-page" href="@/{first["page"]}/">See the {E(first["ind"].lower())} page</a><button class="btn gh sm" type="button" id="fres-expand">⤢ Open live demo</button></div></div></div></div>
+<div class="fwin" data-r>{lw(first["demo"], first["k"], first["biz"], mode="phone", cls="lw-fin")}</div>
 <script type="application/json" id="inddata">{inddata}</script></div></div></section>
 
 <section class="sec" style="padding-top:20px"><div class="wrap"><div class="launch">
@@ -310,13 +344,13 @@ def industry(r):
           ("What do you need to start my free preview?","Your business name and your Google Business Profile or Facebook page link. Reese builds the preview from your real information."),
           ("Do you work outside Orange Park and Jacksonville?","Yes. RGWebD is based in Orange Park, FL, focuses locally on Northeast Florida and works remotely with businesses nationwide.")]
     body=f'''<section class="phero"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="@/">Home</a><span>/</span><a href="@/work/">Work</a><span>/</span><span>{E(aud)}</span></nav>
-<div class="ihero"><div><span class="kick">Websites for {E(low)}</span><h1>Websites for {E(aud)} in <span class="gt">Jacksonville &amp; Orange Park</span></h1><p class="lead">{E(r["pitch"])}</p>
+<div class="iherox"><div class="ihero1"><span class="kick">Websites for {E(low)}</span><h1>Websites for {E(aud)} in <span class="gt">Jacksonville &amp; Orange Park</span></h1><p class="lead">{E(r["pitch"])}</p>
 <div class="offer"><span><b>$300</b> flat-rate website</span><span><b>Free</b> preview first</span><span>Pay when it's <b>live</b></span><span><b>You</b> own it</span></div>
 <div class="ctas">{btn_prev("pr xl")}{btn_text("gh xl")}</div></div>
-<div class="devs" data-r><div class="dk"><i></i><img src="@/assets/work/{r["k"]}-d.webp" alt="Desktop view of the {E(r["biz"])} concept preview website" width="960" height="600" fetchpriority="high"></div>{phone(r,lazy=False,cap=False)}</div></div></div></section>
+<div class="ilive" data-r><div class="ilive-h"><span class="tag cp">Concept preview · live demo</span><span>Scroll and click: this is the real {E(r["ind"].lower())} demo running right here.</span></div>{lw(r["demo"], r["k"], r["biz"], cls="lw-ind")}</div></div></div></section>
 <section class="sec" style="padding-top:30px"><div class="wrap"><div class="two">
 <div data-r><span class="kick">The {E(r["ind"].lower())} concept preview</span><h2>{E(r["biz"])}</h2><p class="lead">{E(r["city"])}. A concept preview Reese built to show what a modern {E(r["ind"].lower())} website can look like: custom design, real business info, tap-to-call and a layout that works on any phone.</p>
-<div class="ctas"><a class="btn gh" href="{r["demo"]}" target="_blank" rel="noopener">Open the live demo ↗</a><span class="tag cp">Concept preview · not a client site</span></div></div>
+<div class="ctas"><a class="btn gh" href="{r["demo"]}" target="_blank" rel="noopener">Open full site in a new tab ↗</a><span class="tag cp">Concept preview · not a client site</span></div></div>
 <div data-r><h3>What a site for {E(low)} needs</h3><div class="needs n2">{"".join(f'<div><span class="i">0{i+1}</span><p>{E(n)}</p></div>' for i,n in enumerate(r["needs"]))}</div></div></div></div></section>
 <section class="sec" style="padding-top:20px"><div class="wrap"><div class="launch"><div>{sec_h("How it works","Your preview first. <span class=gt>Payment last.</span>")}{steps_html()}</div>
 <div data-r><span class="kick">Pick your rung</span>{pkg_cards(lite=True).replace('class="pk lite"','class="pk lite p2"')}<p style="margin-top:18px"><a href="@/pricing/" style="color:var(--co);font-weight:700">Compare everything in each package →</a></p></div></div></div></section>

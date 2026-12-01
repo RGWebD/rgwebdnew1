@@ -67,8 +67,8 @@ def page(path, title, desc, body, active="", ld=None, boot=False, depth=None):
 <meta name="theme-color" content="#07060e"><link rel="icon" href="@/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="@/assets/favicon-32.png"><link rel="apple-touch-icon" href="@/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:opsz,wght@9..40,400..700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="@/assets/styles.css?v=1"><script type="application/ld+json">{json.dumps({"@context":"https://schema.org","@graph":graph},ensure_ascii=False)}</script></head>
-<body>{boot_html}{header(active)}<main id="main">{body}</main>{footer()}<script src="@/assets/script.js?v=1" defer></script></body></html>'''
+<link rel="stylesheet" href="@/assets/styles.css?v=2"><script type="application/ld+json">{json.dumps({"@context":"https://schema.org","@graph":graph},ensure_ascii=False)}</script></head>
+<body>{boot_html}{header(active)}<main id="main">{body}</main>{footer()}{MODAL}<script src="@/assets/script.js?v=2" defer></script></body></html>'''
     d = path.count("/") if depth is None else depth
     pre = "../"*d
     doc = doc.replace('"@/', '"' + (pre or "./")).replace("'@/", "'" + (pre or "./"))
@@ -94,7 +94,7 @@ def card(r, live=False):
     return f'''<article class="card"{data}><div class="viz"><div class="dk"><i></i><img src="@/assets/work/{pre}{r["k"]}-d.webp" alt="Desktop screenshot of the {E(r["biz"])} website" width="960" height="600" loading="lazy" decoding="async"></div><div class="mb"><img src="@/assets/work/{pre}{r["k"]}-m.webp" alt="" width="390" height="844" loading="lazy" decoding="async"></div>{tag}</div>
 <div class="bd"><span class="ind">{E(r["ind"])}</span><h3>{E(r["biz"])}</h3><span class="loc">{E(r["city"])}</span><div class="lk">{links}</div></div></article>'''
 
-CL = [dict(k=k,biz=n,city=c,ind=c,blurb=b,demo=u,dom=dm) for k,n,c,b,u,dm in CLIENTS]
+CL = [dict(k=k,biz=n,city=c,ind=c,blurb=b,demo=u,dom=dm,embed=(k not in NOEMBED)) for k,n,c,b,u,dm in CLIENTS]
 def ccard(c):
     return f'''<article class="card"><div class="viz"><div class="dk"><i></i><img src="@/assets/work/client-{c["k"]}-d.webp" alt="Desktop screenshot of {E(c["biz"])}" width="960" height="600" loading="lazy" decoding="async"></div><div class="mb"><img src="@/assets/work/client-{c["k"]}-m.webp" alt="" width="390" height="844" loading="lazy" decoding="async"></div><span class="tag live">Live client site</span></div>
 <div class="bd"><span class="ind">{E(c["city"])}</span><h3>{E(c["biz"])}</h3><span class="loc">{E(c["blurb"])}</span><div class="lk"><a href="{c["demo"]}" target="_blank" rel="noopener">{E(c["dom"])} ↗</a></div></div></article>'''

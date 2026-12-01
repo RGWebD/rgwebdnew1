@@ -6,13 +6,13 @@ def industry(r):
           ("What do you need to start my free preview?","Your business name and your Google Business Profile or Facebook page link. Reese builds the preview from your real information."),
           ("Do you work outside Orange Park and Jacksonville?","Yes. RGWebD is based in Orange Park, FL, focuses locally on Northeast Florida and works remotely with businesses nationwide.")]
     body=f'''<section class="phero"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="@/">Home</a><span>/</span><a href="@/work/">Work</a><span>/</span><span>{E(aud)}</span></nav>
-<div class="ihero"><div><span class="kick">Websites for {E(low)}</span><h1>Websites for {E(aud)} in <span class="gt">Jacksonville &amp; Orange Park</span></h1><p class="lead">{E(r["pitch"])}</p>
+<div class="iherox"><div class="ihero1"><span class="kick">Websites for {E(low)}</span><h1>Websites for {E(aud)} in <span class="gt">Jacksonville &amp; Orange Park</span></h1><p class="lead">{E(r["pitch"])}</p>
 <div class="offer"><span><b>$300</b> flat-rate website</span><span><b>Free</b> preview first</span><span>Pay when it's <b>live</b></span><span><b>You</b> own it</span></div>
 <div class="ctas">{btn_prev("pr xl")}{btn_text("gh xl")}</div></div>
-<div class="devs" data-r><div class="dk"><i></i><img src="@/assets/work/{r["k"]}-d.webp" alt="Desktop view of the {E(r["biz"])} concept preview website" width="960" height="600" fetchpriority="high"></div>{phone(r,lazy=False,cap=False)}</div></div></div></section>
+<div class="ilive" data-r><div class="ilive-h"><span class="tag cp">Concept preview · live demo</span><span>Scroll and click: this is the real {E(r["ind"].lower())} demo running right here.</span></div>{lw(r["demo"], r["k"], r["biz"], cls="lw-ind")}</div></div></div></section>
 <section class="sec" style="padding-top:30px"><div class="wrap"><div class="two">
 <div data-r><span class="kick">The {E(r["ind"].lower())} concept preview</span><h2>{E(r["biz"])}</h2><p class="lead">{E(r["city"])}. A concept preview Reese built to show what a modern {E(r["ind"].lower())} website can look like: custom design, real business info, tap-to-call and a layout that works on any phone.</p>
-<div class="ctas"><a class="btn gh" href="{r["demo"]}" target="_blank" rel="noopener">Open the live demo ↗</a><span class="tag cp">Concept preview · not a client site</span></div></div>
+<div class="ctas"><a class="btn gh" href="{r["demo"]}" target="_blank" rel="noopener">Open full site in a new tab ↗</a><span class="tag cp">Concept preview · not a client site</span></div></div>
 <div data-r><h3>What a site for {E(low)} needs</h3><div class="needs n2">{"".join(f'<div><span class="i">0{i+1}</span><p>{E(n)}</p></div>' for i,n in enumerate(r["needs"]))}</div></div></div></div></section>
 <section class="sec" style="padding-top:20px"><div class="wrap"><div class="launch"><div>{sec_h("How it works","Your preview first. <span class=gt>Payment last.</span>")}{steps_html()}</div>
 <div data-r><span class="kick">Pick your rung</span>{pkg_cards(lite=True).replace('class="pk lite"','class="pk lite p2"')}<p style="margin-top:18px"><a href="@/pricing/" style="color:var(--co);font-weight:700">Compare everything in each package →</a></p></div></div></div></section>
