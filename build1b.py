@@ -13,7 +13,7 @@ def _mattrs(src, k, biz, tag, page="", aud=""):
 def card(r, live=False):
     s = E(f'{r["ind"]} {r["biz"]} {r["city"]} {r.get("aud","")}'.lower())
     m = _mattrs(r["demo"], r["k"], r["biz"], "cp", r["page"], r["aud"])
-    return f'''<article class="card" data-grp="{r["gi"]}" data-ind="{r["k"]}" data-s="{s}"><div class="viz">{_viz(r["k"], r["biz"])}<button class="viz-open" type="button" {m} aria-label="Open the {E(r["biz"])} concept preview live"><span>▶ Try it live</span></button><span class="tag cp">Concept preview</span></div>
+    return f'''<article class="card" data-grp="{r["gi"]}" data-ind="{r["k"]}" data-s="{s}"><div class="viz">{_viz(r["k"], r["biz"])}<button class="viz-open" type="button" {m} aria-label="Open the {E(r["biz"])} website live"><span>▶ Try it live</span></button></div>
 <div class="bd"><span class="ind">{E(r["ind"])}</span><h3>{E(r["biz"])}</h3><span class="loc">{E(r["city"])}</span><div class="lk"><button class="lkb" type="button" {m}>Open demo ⤢</button><a class="u" href="@/{r["page"]}/">Websites for {E(r["aud"].lower())}</a></div></div></article>'''
 
 def ccard(c):
@@ -27,4 +27,4 @@ def ccard(c):
     return f'''<article class="card"><div class="viz">{_viz(k, c["biz"])}{ov}<span class="tag live">Live client site</span></div>
 <div class="bd"><span class="ind">{E(c["city"])}</span><h3>{E(c["biz"])}</h3><span class="loc">{E(c["blurb"])}</span><div class="lk">{lk}</div></div></article>'''
 
-MODAL = '''<div class="lwm" id="lwm" role="dialog" aria-modal="true" aria-labelledby="lwm-t" hidden><div class="lwm-in"><div class="lwm-hd"><div><span class="lwm-tag"></span><h2 id="lwm-t"></h2></div><div class="lwm-acts"><a class="btn gh sm lwm-page" href="#">See the industry page</a><button class="lwm-x" type="button" aria-label="Close live preview">✕</button></div></div><div class="lwm-body"></div></div></div>'''
+MODAL = '''<div class="lwm" id="lwm" role="dialog" aria-modal="true" aria-labelledby="lwm-t" hidden><div class="lwm-in"><div class="lwm-hd"><div><h2 id="lwm-t"></h2></div><div class="lwm-acts"><a class="btn gh sm lwm-page" href="#">See the industry page</a><button class="lwm-x" type="button" aria-label="Close live preview">✕</button></div></div><div class="lwm-body"></div></div></div>'''

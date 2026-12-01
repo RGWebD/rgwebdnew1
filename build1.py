@@ -4,11 +4,20 @@ from industries import IND
 OUT = "docs"
 CSV = "/home/box/agent-data/agents/69eac39a-da00-4a8c-9e8b-d85f8b78b17f/attachments/af6b516eabc1f4de67c17eea74516255e99e9249acdfbb7b1211979822fae158.csv"
 DEAD = set()  # demo URLs that failed the curl check (none on 2026-11-30)
+DROP = {"home-repair"}  # Phoenix Delta removed per Reese 2026-12-01 (no runner-up in CSV)
+OVR = {  # demo swaps per Reese 2026-12-01 (name/city from each demo's own JSON-LD)
+ "dental": ("McAlpin Dental Group","Orange Park, FL","https://rgwebd.github.io/mcalpindental-demo/"),
+ "auto-repair": ("Gary's Car Craft","Orange Park, FL","https://rgwebd.github.io/garyscarcraft/"),
+ "auto-body-and-paint": ("Mario's Collision Center","Augusta, GA","https://rgwebd.github.io/marios-collision-center/"),
+ "restaurant": ("Marker 32","Jacksonville, FL","https://rgwebd.github.io/marker32/"),
+}
 E = html.escape
 rows = []
 for r in csv.DictReader(open(CSV)):
     if r["demo_url"] in DEAD: continue
     k = r["mobile_png"].split("/")[-2]
+    if k in DROP: continue
+    if k in OVR: r["business"], r["city"], r["demo_url"] = OVR[k]
     pg, aud, gi, pitch, needs = IND[k]
     rows.append(dict(k=k, ind=r["industry"], biz=r["business"], city=r["city"], demo=r["demo_url"], page=pg, aud=aud, grp=GROUPS[gi], gi=gi, pitch=pitch, needs=needs))
 
@@ -20,7 +29,7 @@ ICON = {
  "search":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
 }
 SMS = f"sms:{TEL}"
-NAV = [("work/","Work"),("pricing/","Pricing"),("grow/","Grow"),("service-areas/","Areas"),("contact/","Contact")]
+NAV = [("work/","Work"),("pricing/","Pricing"),("free-audit/","Free audit"),("grow/","Grow"),("service-areas/","Areas"),("contact/","Contact")]
 
 def btn_call(cls="gh"): return f'<a class="btn {cls}" href="tel:{TEL}">{ICON["phone"]}Call {PHONE}</a>'
 def btn_text(cls="gh", label="Text me"): return f'<a class="btn {cls}" href="{SMS}">{ICON["msg"]}{label}</a>'
@@ -40,9 +49,9 @@ def footer():
     return f'''<footer class="foot"><div class="wrap"><div class="g">
 <div><a class="logo" href="@/"><img src="@/assets/logo-72.png" alt="" width="36" height="36" loading="lazy"><span>RG Web<b>D</b></span></a><p style="margin-top:16px">Web design and local SEO from Orange Park, FL. Flat-rate websites you own from $300. Free preview, pay when it's live.</p>
 <p><a href="tel:{TEL}">{PHONE}</a><br><a href="{SMS}">Text me</a> · <a href="mailto:{EMAIL}">{EMAIL}</a><br>Open 24/7 · Every day<br>{CITY}, {REGION} {ZIP}</p></div>
-<div><h4>Build</h4><ul><li><a href="@/pricing/">Website packages $300+</a></li><li><a href="@/pricing/#custom">Custom websites</a></li><li><a href="@/work/">Concept previews</a></li><li><a href="@/work/#live">Live client sites</a></li><li><a href="@/contact/#preview">Free preview</a></li></ul></div>
+<div><h4>Build</h4><ul><li><a href="@/pricing/">Website packages $300+</a></li><li><a href="@/pricing/#custom">Custom websites</a></li><li><a href="@/work/">Website examples</a></li><li><a href="@/free-audit/">Free website audit</a></li><li><a href="@/contact/#preview">Free preview</a></li></ul></div>
 <div><h4>Grow</h4><ul><li><a href="@/grow/#plans">Monthly plans from $299/mo</a></li><li><a href="@/grow/#ads">Ads management</a></li><li><a href="@/grow/#maps">Google &amp; Apple Maps SEO</a></li><li><a href="@/grow/#leadflow">LeadFlow Automation</a></li><li><a href="@/grow/#concierge">AI Concierge</a></li><li><a href="@/grow/#hub">RG Business Hub</a></li></ul></div>
-<div><h4>Company</h4><ul><li><a href="@/service-areas/">Service areas</a></li><li><a href="@/contact/">Contact</a></li><li><a href="{IG}" rel="noopener" target="_blank">Instagram @rgwebd</a></li><li><a href="{FB}" rel="noopener" target="_blank">Facebook</a></li><li><a href="{YELP}" rel="noopener" target="_blank">Yelp</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="@/audit/ai-search-visibility/">Show up in AI search</a></li><li><a href="@/service-areas/">Service areas</a></li><li><a href="@/contact/">Contact</a></li><li><a href="{IG}" rel="noopener" target="_blank">Instagram @rgwebd</a></li><li><a href="{FB}" rel="noopener" target="_blank">Facebook</a></li><li><a href="{YELP}" rel="noopener" target="_blank">Yelp</a></li></ul></div>
 <div><h4>Websites for…</h4><ul>{"".join(f'<li><a href="@/{r["page"]}/">{E(r["aud"])}</a></li>' for r in inds[:9])}<li><a href="@/work/">All {len(rows)} industries →</a></li></ul></div>
 </div><div class="reg"><span>© 2026 RGWebD · Reese Gets You Ranked · RGWebD operates as {LEGAL}, an active Florida LLC · Document #{DOC} · <a href="{SUNBIZ}" rel="noopener" target="_blank">Verify on Sunbiz</a></span><span class="egg" aria-hidden="true">psst: type “live”</span></div></div></footer>
 <div class="mbar" aria-label="Quick contact"><a class="btn gh" href="tel:{TEL}">{ICON["phone"]}Call</a><a class="btn gh" href="{SMS}">{ICON["msg"]}Text</a><a class="btn pr" href="@/contact/#preview">Free preview</a></div>'''
@@ -67,8 +76,8 @@ def page(path, title, desc, body, active="", ld=None, boot=False, depth=None):
 <meta name="theme-color" content="#07060e"><link rel="icon" href="@/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="@/assets/favicon-32.png"><link rel="apple-touch-icon" href="@/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:opsz,wght@9..40,400..700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="@/assets/styles.css?v=2"><script type="application/ld+json">{json.dumps({"@context":"https://schema.org","@graph":graph},ensure_ascii=False)}</script></head>
-<body>{boot_html}{header(active)}<main id="main">{body}</main>{footer()}{MODAL}<script src="@/assets/script.js?v=2" defer></script></body></html>'''
+<link rel="stylesheet" href="@/assets/styles.css?v=3"><script type="application/ld+json">{json.dumps({"@context":"https://schema.org","@graph":graph},ensure_ascii=False)}</script></head>
+<body>{boot_html}{header(active)}<main id="main">{body}</main>{footer()}{MODAL}<script src="@/assets/script.js?v=3" defer></script></body></html>'''
     d = path.count("/") if depth is None else depth
     pre = "../"*d
     doc = doc.replace('"@/', '"' + (pre or "./")).replace("'@/", "'" + (pre or "./"))
@@ -81,9 +90,8 @@ PAGES = []
 def phone(r, lazy=True, cap=True, live=False):
     img = f"@/assets/work/{'client-' if live else ''}{r['k']}-m.webp"
     href = r["demo"]
-    tag = '<span class="tag live">Live client site</span>' if live else '<span class="tag cp">Concept preview</span>'
-    c = f'<div class="cap">{tag}<b>{E(r["biz"])}</b><span class="i">{E(r["ind"])}</span></div>' if cap else ""
-    return f'<a class="ph" href="{href}" target="_blank" rel="noopener" aria-label="{E(r["biz"])} ({ "live client site" if live else "concept preview"}), opens in a new tab"><div class="fr"><img src="{img}" alt="Phone screenshot of the {E(r["biz"])} website" width="390" height="844"{" loading=lazy decoding=async" if lazy else ""}></div>{c}</a>'
+    c = f'<div class="cap"><b>{E(r["biz"])}</b><span class="i">{E(r["ind"])}</span></div>' if cap else ""
+    return f'<a class="ph" href="{href}" target="_blank" rel="noopener" aria-label="{E(r["biz"])} website, opens in a new tab"><div class="fr"><img src="{img}" alt="Phone screenshot of the {E(r["biz"])} website" width="390" height="844"{" loading=lazy decoding=async" if lazy else ""}></div>{c}</a>'
 
 def card(r, live=False):
     pre = "client-" if live else ""
@@ -113,12 +121,13 @@ def pkg_cards(lite=False):
         out.append(f'''<div class="pc{" hl" if hl else ""}" data-r style="--dl:{i*.08}s">{'<span class="fl">Start here</span>' if hl else ''}<span class="rg">{p["rung"]}</span><div class="amt">${p["price"]:,}<small>flat rate</small></div><h3>{p["name"]}</h3><p>{E(p["blurb"])}</p><ul>{lis}</ul><a class="btn {"pr" if hl else "gh"}" href="@/contact/#preview">{"Get my free preview" if hl else "Start with " + p["rung"]}</a></div>''')
     return f'<div class="pk{" lite" if lite else ""}">{"".join(out)}</div>'
 
-def preview_form(fid="preview"):
-    return f'''<form class="fin pvf" id="{fid}-form" novalidate aria-describedby="{fid}-note">
+def preview_form(fid="preview", audit=False):
+    L = ("Website or Google link <span>(your site, or your Google profile if you don't have one)</span>","Paste your website or Google Maps link","Text my audit request","Free website audit request") if audit else ("Google or Facebook link <span>(your business profile or page)</span>","Paste your Google Maps or Facebook link","Text my request to Reese","Free website preview request")
+    return f'''<form class="fin pvf" id="{fid}-form" novalidate aria-describedby="{fid}-note" data-subj="{L[3]}">
 <div class="f"><label for="{fid}-biz">Business name</label><input id="{fid}-biz" name="biz" autocomplete="organization" required placeholder="e.g. Joe's Roofing"></div>
-<div class="f"><label for="{fid}-link">Google or Facebook link <span>(your business profile or page)</span></label><input id="{fid}-link" name="link" type="text" inputmode="url" required placeholder="Paste your Google Maps or Facebook link"></div>
+<div class="f"><label for="{fid}-link">{L[0]}</label><input id="{fid}-link" name="link" type="text" inputmode="url" required placeholder="{L[1]}"></div>
 <div class="row2"><div class="f"><label for="{fid}-name">Your name</label><input id="{fid}-name" name="name" autocomplete="name" required></div>
 <div class="f"><label for="{fid}-phone">Your phone</label><input id="{fid}-phone" name="phone" type="tel" autocomplete="tel" required placeholder="(904) 555-0123"></div></div>
 <p class="err" role="alert" aria-live="assertive"></p>
-<div class="acts"><button class="btn pr" type="submit">{ICON["msg"]}Text my request to Reese</button><button class="btn gh" type="button" data-mail>{ICON["mail"]}Email it instead</button></div>
+<div class="acts"><button class="btn pr" type="submit">{ICON["msg"]}{L[2]}</button><button class="btn gh" type="button" data-mail>{ICON["mail"]}Email it instead</button></div>
 <small id="{fid}-note">Tapping a button opens your phone's texting app or your email with everything filled in. Just hit send. Nothing is stored on this site. Rather talk? Call <a href="tel:{TEL}">{PHONE}</a>, open 24/7.</small></form>'''

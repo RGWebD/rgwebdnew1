@@ -38,10 +38,6 @@ def home():
     random.seed(7)
     a = rows[:]; random.shuffle(a)
     r1 = a[:20]; r2 = a[20:]
-    cl = CL[:]
-    # weave live client phones into the strip
-    for i,c in enumerate(cl[:5]): r1.insert(2+i*4, dict(c, live=True))
-    for i,c in enumerate(cl[5:]): r2.insert(1+i*5, dict(c, live=True))
     def strip_row(lst, first=False):
         items = "".join(phone(x, lazy=not(first and j<6), live=x.get("live",False)) for j,x in enumerate(lst))
         dup = "".join(phone(x, live=x.get("live",False)) for x in lst).replace('<a class="ph"','<a class="ph" tabindex="-1" aria-hidden="true"')
@@ -58,14 +54,14 @@ def home():
 <p class="lead">RGWebD builds fast, custom websites for local businesses.<span class="l2"> Send your Google or Facebook link and see your new site before you pay a cent.</span></p>
 <div class="ctas">{btn_prev("pr xl")}<a class="btn gh xl" href="@/work/">Find your industry</a></div>
 </div>
-<div class="strip" role="region" aria-label="Real websites built by RGWebD, scrolling"><div class="tilt"><div class="row" style="--d:110s">{strip_row(r1, True)}</div><div class="row rev" style="--d:130s">{strip_row(r2)}</div></div></div><div class="hstats" aria-label="At a glance"><span><b>{len(rows)}</b>industries previewed</span><span><b>{len(CL)}</b>live client sites</span><span><b>$0</b>until it's live</span><span><b>24/7</b>call or text</span></div></section>
+<div class="strip" role="region" aria-label="Real websites built by RGWebD, scrolling"><div class="tilt"><div class="row" style="--d:110s">{strip_row(r1, True)}</div><div class="row rev" style="--d:130s">{strip_row(r2)}</div></div></div><div class="hstats" aria-label="At a glance"><span><b>{len(rows)}</b>industries previewed</span><span><b>$300</b>flat-rate start</span><span><b>$0</b>until it's live</span><span><b>24/7</b>call or text</span></div></section>
 <div class="band" aria-hidden="true"><div class="row">{band}{band}</div></div>
 
 <section class="sec" id="find"><div class="wrap"><div class="finder">
 <div data-r><span class="kick">Find your industry</span><h2>Try a site built for a business <span class="gt">like yours.</span></h2><p class="lead">Pick your trade and the real demo loads right here. Scroll it, tap it, click around. It's a live website, not a picture.</p>
 <div class="fbox"><label for="finder">What kind of business do you run?</label><div class="sel"><select id="finder">{opts}</select></div>
 <div class="chips" style="margin-top:16px">{"".join(f'<button type="button" class="chip" data-pick="{r["k"]}" aria-pressed="{str(r["k"]=="roofing").lower()}">{E(r["ind"])}</button>' for r in featured)}<a class="chip" href="@/work/">All {len(rows)} →</a></div>
-<div class="fres" id="fres" aria-live="polite"><span class="tag cp">Concept preview</span><h3 id="fres-h">Websites for {E(first["aud"])}</h3><p id="fres-p">{E(first["pitch"])}</p><p class="fres-b" id="fres-b">Demo: <b>{E(first["biz"])}</b>, {E(first["city"])}</p>
+<div class="fres" id="fres" aria-live="polite"><h3 id="fres-h">Websites for {E(first["aud"])}</h3><p id="fres-p">{E(first["pitch"])}</p><p class="fres-b" id="fres-b">Demo: <b>{E(first["biz"])}</b>, {E(first["city"])}</p>
 <div class="ctas"><a class="btn pr sm" id="fres-page" href="@/{first["page"]}/">See the {E(first["ind"].lower())} page</a><button class="btn gh sm" type="button" id="fres-expand">⤢ Open live demo</button></div></div></div></div>
 <div class="fwin" data-r>{lw(first["demo"], first["k"], first["biz"], mode="phone", cls="lw-fin")}</div>
 <script type="application/json" id="inddata">{inddata}</script></div></div></section>
@@ -78,9 +74,8 @@ def home():
 {pkg_cards(lite=True)}{promise()}
 <div class="ctas" style="justify-content:center;margin-top:34px"><a class="btn gh" href="@/pricing/">Compare everything in each package</a><a class="btn gh" href="@/grow/">Monthly plans &amp; add-ons →</a></div></div></section>
 
-<section class="sec" id="live" style="padding-top:30px"><div class="wrap">{sec_h("Live client sites","Real businesses. <span class=gt>Live domains.</span>","Paying clients whose sites are up and running today. Tap any card to open the site.")}
-<div class="lgrid">{"".join(ccard(c) for c in CL[:6])}</div><div class="ctas" style="margin-top:30px"><a class="btn gh" href="@/work/">See all work</a></div></div></section>
 
+{audit_home()}
 <section class="sec" id="preview"><div class="wrap"><div class="fwrap">
 <div data-r><span class="kick">Free website preview</span><h2>Two things and <span class="gt">you're on the list.</span></h2><p class="lead">Your business name and your Google or Facebook link. That's all Reese needs to start building your preview.</p>
 <ul class="checks"><li><span><b>No deposit.</b> Payment is due only when your domain goes live.</span></li><li><span><b>Built from your real info.</b> Your services, photos and details from your profile.</span></li><li><span><b>Yours to keep.</b> Once it's live, the website is yours.</span></li></ul></div>

@@ -9,10 +9,10 @@ def industry(r):
 <div class="iherox"><div class="ihero1"><span class="kick">Websites for {E(low)}</span><h1>Websites for {E(aud)} in <span class="gt">Jacksonville &amp; Orange Park</span></h1><p class="lead">{E(r["pitch"])}</p>
 <div class="offer"><span><b>$300</b> flat-rate website</span><span><b>Free</b> preview first</span><span>Pay when it's <b>live</b></span><span><b>You</b> own it</span></div>
 <div class="ctas">{btn_prev("pr xl")}{btn_text("gh xl")}</div></div>
-<div class="ilive" data-r><div class="ilive-h"><span class="tag cp">Concept preview · live demo</span><span>Scroll and click: this is the real {E(r["ind"].lower())} demo running right here.</span></div>{lw(r["demo"], r["k"], r["biz"], cls="lw-ind")}</div></div></div></section>
+<div class="ilive" data-r><div class="ilive-h"><span>Scroll and click: this is the real {E(r["ind"].lower())} demo running right here.</span></div>{lw(r["demo"], r["k"], r["biz"], cls="lw-ind")}</div></div></div></section>
 <section class="sec" style="padding-top:30px"><div class="wrap"><div class="two">
-<div data-r><span class="kick">The {E(r["ind"].lower())} concept preview</span><h2>{E(r["biz"])}</h2><p class="lead">{E(r["city"])}. A concept preview Reese built to show what a modern {E(r["ind"].lower())} website can look like: custom design, real business info, tap-to-call and a layout that works on any phone.</p>
-<div class="ctas"><a class="btn gh" href="{r["demo"]}" target="_blank" rel="noopener">Open full site in a new tab ↗</a><span class="tag cp">Concept preview · not a client site</span></div></div>
+<div data-r><span class="kick">The {E(r["ind"].lower())} example</span><h2>{E(r["biz"])}</h2><p class="lead">{E(r["city"])}. A site Reese built to show what a modern {E(r["ind"].lower())} website can look like: custom design, real business info, tap-to-call and a layout that works on any phone.</p>
+<div class="ctas"><a class="btn gh" href="{r["demo"]}" target="_blank" rel="noopener">Open full site in a new tab ↗</a></div></div>
 <div data-r><h3>What a site for {E(low)} needs</h3><div class="needs n2">{"".join(f'<div><span class="i">0{i+1}</span><p>{E(n)}</p></div>' for i,n in enumerate(r["needs"]))}</div></div></div></div></section>
 <section class="sec" style="padding-top:20px"><div class="wrap"><div class="launch"><div>{sec_h("How it works","Your preview first. <span class=gt>Payment last.</span>")}{steps_html()}</div>
 <div data-r><span class="kick">Pick your rung</span>{pkg_cards(lite=True).replace('class="pk lite"','class="pk lite p2"')}<p style="margin-top:18px"><a href="@/pricing/" style="color:var(--co);font-weight:700">Compare everything in each package →</a></p></div></div></div></section>
@@ -41,10 +41,10 @@ def extras():
     L+=["## Website packages (flat rate)"]+[f"- {p['rung']}: {p['name']}, ${p['price']:,}. {p['blurb']}" for p in PACKAGES]+["- Custom websites (booking, payments, portals, integrations): call for pricing.",""]
     L+=["## Optional monthly plans"]+[f"- {p['name']}: ${p['price']}/month. {p['tag']}" for p in PLANS]
     L+=["","## Other services","- Ads: Ad Landing Page & Tracking $750 one time; ad spend separate.","- Google Maps SEO, Apple Maps SEO, Local SEO + AEO."]+[f"- {n}: {s} {m}".strip() for n,s,m,_,_ in LEADFLOW+CONCIERGE]+["- RG Business Hub: $750+ with a website package, $1,500+ standalone.",""]
+    L+=["## Free website audit",f"- Free, read-only audit with a scored, client-ready report: {BASE}free-audit/"]+[f"- {v[1]}: {BASE}audit/{s}/" for s,v in AUDIT_PAGES.items()]+[""]
     L+=["## Service areas",", ".join(AREAS)+" (FL). Works remotely nationwide.",""]
     L+=["## Pages"]+[f"- [{t}]({BASE+p})" for p,t in PAGES]
-    L+=["","## Live client sites"]+[f"- {c['biz']}: {c['demo']}" for c in CL]
-    L+=["","## Concept previews by industry (design samples, not client work)"]+[f"- {r['ind']}: {r['biz']} — {r['demo']}" for r in rows]
+    L+=["","## Website examples by industry"]+[f"- {r['ind']}: {r['biz']} — {r['demo']}" for r in rows]
     open(os.path.join(OUT,"llms.txt"),"w").write("\n".join(L)+"\n")
     open(os.path.join(OUT,".nojekyll"),"w").write("")
 
@@ -65,5 +65,7 @@ if __name__=="__main__":
         shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
     assets(); home(); work(); pricing(); grow(); areas(); contact()
     for r in rows: industry(r)
+    free_audit()
+    for s in AUDIT_PAGES: audit_page(s)
     notfound(); extras()
     print(len(PAGES),"pages")

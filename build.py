@@ -4,11 +4,20 @@ from industries import IND
 OUT = "docs"
 CSV = "/home/box/agent-data/agents/69eac39a-da00-4a8c-9e8b-d85f8b78b17f/attachments/af6b516eabc1f4de67c17eea74516255e99e9249acdfbb7b1211979822fae158.csv"
 DEAD = set()  # demo URLs that failed the curl check (none on 2026-11-30)
+DROP = {"home-repair"}  # Phoenix Delta removed per Reese 2026-12-01 (no runner-up in CSV)
+OVR = {  # demo swaps per Reese 2026-12-01 (name/city from each demo's own JSON-LD)
+ "dental": ("McAlpin Dental Group","Orange Park, FL","https://rgwebd.github.io/mcalpindental-demo/"),
+ "auto-repair": ("Gary's Car Craft","Orange Park, FL","https://rgwebd.github.io/garyscarcraft/"),
+ "auto-body-and-paint": ("Mario's Collision Center","Augusta, GA","https://rgwebd.github.io/marios-collision-center/"),
+ "restaurant": ("Marker 32","Jacksonville, FL","https://rgwebd.github.io/marker32/"),
+}
 E = html.escape
 rows = []
 for r in csv.DictReader(open(CSV)):
     if r["demo_url"] in DEAD: continue
     k = r["mobile_png"].split("/")[-2]
+    if k in DROP: continue
+    if k in OVR: r["business"], r["city"], r["demo_url"] = OVR[k]
     pg, aud, gi, pitch, needs = IND[k]
     rows.append(dict(k=k, ind=r["industry"], biz=r["business"], city=r["city"], demo=r["demo_url"], page=pg, aud=aud, grp=GROUPS[gi], gi=gi, pitch=pitch, needs=needs))
 
@@ -20,7 +29,7 @@ ICON = {
  "search":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
 }
 SMS = f"sms:{TEL}"
-NAV = [("work/","Work"),("pricing/","Pricing"),("grow/","Grow"),("service-areas/","Areas"),("contact/","Contact")]
+NAV = [("work/","Work"),("pricing/","Pricing"),("free-audit/","Free audit"),("grow/","Grow"),("service-areas/","Areas"),("contact/","Contact")]
 
 def btn_call(cls="gh"): return f'<a class="btn {cls}" href="tel:{TEL}">{ICON["phone"]}Call {PHONE}</a>'
 def btn_text(cls="gh", label="Text me"): return f'<a class="btn {cls}" href="{SMS}">{ICON["msg"]}{label}</a>'
@@ -40,9 +49,9 @@ def footer():
     return f'''<footer class="foot"><div class="wrap"><div class="g">
 <div><a class="logo" href="@/"><img src="@/assets/logo-72.png" alt="" width="36" height="36" loading="lazy"><span>RG Web<b>D</b></span></a><p style="margin-top:16px">Web design and local SEO from Orange Park, FL. Flat-rate websites you own from $300. Free preview, pay when it's live.</p>
 <p><a href="tel:{TEL}">{PHONE}</a><br><a href="{SMS}">Text me</a> · <a href="mailto:{EMAIL}">{EMAIL}</a><br>Open 24/7 · Every day<br>{CITY}, {REGION} {ZIP}</p></div>
-<div><h4>Build</h4><ul><li><a href="@/pricing/">Website packages $300+</a></li><li><a href="@/pricing/#custom">Custom websites</a></li><li><a href="@/work/">Concept previews</a></li><li><a href="@/work/#live">Live client sites</a></li><li><a href="@/contact/#preview">Free preview</a></li></ul></div>
+<div><h4>Build</h4><ul><li><a href="@/pricing/">Website packages $300+</a></li><li><a href="@/pricing/#custom">Custom websites</a></li><li><a href="@/work/">Website examples</a></li><li><a href="@/free-audit/">Free website audit</a></li><li><a href="@/contact/#preview">Free preview</a></li></ul></div>
 <div><h4>Grow</h4><ul><li><a href="@/grow/#plans">Monthly plans from $299/mo</a></li><li><a href="@/grow/#ads">Ads management</a></li><li><a href="@/grow/#maps">Google &amp; Apple Maps SEO</a></li><li><a href="@/grow/#leadflow">LeadFlow Automation</a></li><li><a href="@/grow/#concierge">AI Concierge</a></li><li><a href="@/grow/#hub">RG Business Hub</a></li></ul></div>
-<div><h4>Company</h4><ul><li><a href="@/service-areas/">Service areas</a></li><li><a href="@/contact/">Contact</a></li><li><a href="{IG}" rel="noopener" target="_blank">Instagram @rgwebd</a></li><li><a href="{FB}" rel="noopener" target="_blank">Facebook</a></li><li><a href="{YELP}" rel="noopener" target="_blank">Yelp</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="@/audit/ai-search-visibility/">Show up in AI search</a></li><li><a href="@/service-areas/">Service areas</a></li><li><a href="@/contact/">Contact</a></li><li><a href="{IG}" rel="noopener" target="_blank">Instagram @rgwebd</a></li><li><a href="{FB}" rel="noopener" target="_blank">Facebook</a></li><li><a href="{YELP}" rel="noopener" target="_blank">Yelp</a></li></ul></div>
 <div><h4>Websites for…</h4><ul>{"".join(f'<li><a href="@/{r["page"]}/">{E(r["aud"])}</a></li>' for r in inds[:9])}<li><a href="@/work/">All {len(rows)} industries →</a></li></ul></div>
 </div><div class="reg"><span>© 2026 RGWebD · Reese Gets You Ranked · RGWebD operates as {LEGAL}, an active Florida LLC · Document #{DOC} · <a href="{SUNBIZ}" rel="noopener" target="_blank">Verify on Sunbiz</a></span><span class="egg" aria-hidden="true">psst: type “live”</span></div></div></footer>
 <div class="mbar" aria-label="Quick contact"><a class="btn gh" href="tel:{TEL}">{ICON["phone"]}Call</a><a class="btn gh" href="{SMS}">{ICON["msg"]}Text</a><a class="btn pr" href="@/contact/#preview">Free preview</a></div>'''
@@ -67,8 +76,8 @@ def page(path, title, desc, body, active="", ld=None, boot=False, depth=None):
 <meta name="theme-color" content="#07060e"><link rel="icon" href="@/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="@/assets/favicon-32.png"><link rel="apple-touch-icon" href="@/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:opsz,wght@9..40,400..700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="@/assets/styles.css?v=2"><script type="application/ld+json">{json.dumps({"@context":"https://schema.org","@graph":graph},ensure_ascii=False)}</script></head>
-<body>{boot_html}{header(active)}<main id="main">{body}</main>{footer()}{MODAL}<script src="@/assets/script.js?v=2" defer></script></body></html>'''
+<link rel="stylesheet" href="@/assets/styles.css?v=3"><script type="application/ld+json">{json.dumps({"@context":"https://schema.org","@graph":graph},ensure_ascii=False)}</script></head>
+<body>{boot_html}{header(active)}<main id="main">{body}</main>{footer()}{MODAL}<script src="@/assets/script.js?v=3" defer></script></body></html>'''
     d = path.count("/") if depth is None else depth
     pre = "../"*d
     doc = doc.replace('"@/', '"' + (pre or "./")).replace("'@/", "'" + (pre or "./"))
@@ -81,9 +90,8 @@ PAGES = []
 def phone(r, lazy=True, cap=True, live=False):
     img = f"@/assets/work/{'client-' if live else ''}{r['k']}-m.webp"
     href = r["demo"]
-    tag = '<span class="tag live">Live client site</span>' if live else '<span class="tag cp">Concept preview</span>'
-    c = f'<div class="cap">{tag}<b>{E(r["biz"])}</b><span class="i">{E(r["ind"])}</span></div>' if cap else ""
-    return f'<a class="ph" href="{href}" target="_blank" rel="noopener" aria-label="{E(r["biz"])} ({ "live client site" if live else "concept preview"}), opens in a new tab"><div class="fr"><img src="{img}" alt="Phone screenshot of the {E(r["biz"])} website" width="390" height="844"{" loading=lazy decoding=async" if lazy else ""}></div>{c}</a>'
+    c = f'<div class="cap"><b>{E(r["biz"])}</b><span class="i">{E(r["ind"])}</span></div>' if cap else ""
+    return f'<a class="ph" href="{href}" target="_blank" rel="noopener" aria-label="{E(r["biz"])} website, opens in a new tab"><div class="fr"><img src="{img}" alt="Phone screenshot of the {E(r["biz"])} website" width="390" height="844"{" loading=lazy decoding=async" if lazy else ""}></div>{c}</a>'
 
 def card(r, live=False):
     pre = "client-" if live else ""
@@ -113,14 +121,15 @@ def pkg_cards(lite=False):
         out.append(f'''<div class="pc{" hl" if hl else ""}" data-r style="--dl:{i*.08}s">{'<span class="fl">Start here</span>' if hl else ''}<span class="rg">{p["rung"]}</span><div class="amt">${p["price"]:,}<small>flat rate</small></div><h3>{p["name"]}</h3><p>{E(p["blurb"])}</p><ul>{lis}</ul><a class="btn {"pr" if hl else "gh"}" href="@/contact/#preview">{"Get my free preview" if hl else "Start with " + p["rung"]}</a></div>''')
     return f'<div class="pk{" lite" if lite else ""}">{"".join(out)}</div>'
 
-def preview_form(fid="preview"):
-    return f'''<form class="fin pvf" id="{fid}-form" novalidate aria-describedby="{fid}-note">
+def preview_form(fid="preview", audit=False):
+    L = ("Website or Google link <span>(your site, or your Google profile if you don't have one)</span>","Paste your website or Google Maps link","Text my audit request","Free website audit request") if audit else ("Google or Facebook link <span>(your business profile or page)</span>","Paste your Google Maps or Facebook link","Text my request to Reese","Free website preview request")
+    return f'''<form class="fin pvf" id="{fid}-form" novalidate aria-describedby="{fid}-note" data-subj="{L[3]}">
 <div class="f"><label for="{fid}-biz">Business name</label><input id="{fid}-biz" name="biz" autocomplete="organization" required placeholder="e.g. Joe's Roofing"></div>
-<div class="f"><label for="{fid}-link">Google or Facebook link <span>(your business profile or page)</span></label><input id="{fid}-link" name="link" type="text" inputmode="url" required placeholder="Paste your Google Maps or Facebook link"></div>
+<div class="f"><label for="{fid}-link">{L[0]}</label><input id="{fid}-link" name="link" type="text" inputmode="url" required placeholder="{L[1]}"></div>
 <div class="row2"><div class="f"><label for="{fid}-name">Your name</label><input id="{fid}-name" name="name" autocomplete="name" required></div>
 <div class="f"><label for="{fid}-phone">Your phone</label><input id="{fid}-phone" name="phone" type="tel" autocomplete="tel" required placeholder="(904) 555-0123"></div></div>
 <p class="err" role="alert" aria-live="assertive"></p>
-<div class="acts"><button class="btn pr" type="submit">{ICON["msg"]}Text my request to Reese</button><button class="btn gh" type="button" data-mail>{ICON["mail"]}Email it instead</button></div>
+<div class="acts"><button class="btn pr" type="submit">{ICON["msg"]}{L[2]}</button><button class="btn gh" type="button" data-mail>{ICON["mail"]}Email it instead</button></div>
 <small id="{fid}-note">Tapping a button opens your phone's texting app or your email with everything filled in. Just hit send. Nothing is stored on this site. Rather talk? Call <a href="tel:{TEL}">{PHONE}</a>, open 24/7.</small></form>'''
 
 def host(u): return re.sub(r'^https?://','',u).rstrip('/')
@@ -137,7 +146,7 @@ def _mattrs(src, k, biz, tag, page="", aud=""):
 def card(r, live=False):
     s = E(f'{r["ind"]} {r["biz"]} {r["city"]} {r.get("aud","")}'.lower())
     m = _mattrs(r["demo"], r["k"], r["biz"], "cp", r["page"], r["aud"])
-    return f'''<article class="card" data-grp="{r["gi"]}" data-ind="{r["k"]}" data-s="{s}"><div class="viz">{_viz(r["k"], r["biz"])}<button class="viz-open" type="button" {m} aria-label="Open the {E(r["biz"])} concept preview live"><span>▶ Try it live</span></button><span class="tag cp">Concept preview</span></div>
+    return f'''<article class="card" data-grp="{r["gi"]}" data-ind="{r["k"]}" data-s="{s}"><div class="viz">{_viz(r["k"], r["biz"])}<button class="viz-open" type="button" {m} aria-label="Open the {E(r["biz"])} website live"><span>▶ Try it live</span></button></div>
 <div class="bd"><span class="ind">{E(r["ind"])}</span><h3>{E(r["biz"])}</h3><span class="loc">{E(r["city"])}</span><div class="lk"><button class="lkb" type="button" {m}>Open demo ⤢</button><a class="u" href="@/{r["page"]}/">Websites for {E(r["aud"].lower())}</a></div></div></article>'''
 
 def ccard(c):
@@ -151,7 +160,7 @@ def ccard(c):
     return f'''<article class="card"><div class="viz">{_viz(k, c["biz"])}{ov}<span class="tag live">Live client site</span></div>
 <div class="bd"><span class="ind">{E(c["city"])}</span><h3>{E(c["biz"])}</h3><span class="loc">{E(c["blurb"])}</span><div class="lk">{lk}</div></div></article>'''
 
-MODAL = '''<div class="lwm" id="lwm" role="dialog" aria-modal="true" aria-labelledby="lwm-t" hidden><div class="lwm-in"><div class="lwm-hd"><div><span class="lwm-tag"></span><h2 id="lwm-t"></h2></div><div class="lwm-acts"><a class="btn gh sm lwm-page" href="#">See the industry page</a><button class="lwm-x" type="button" aria-label="Close live preview">✕</button></div></div><div class="lwm-body"></div></div></div>'''
+MODAL = '''<div class="lwm" id="lwm" role="dialog" aria-modal="true" aria-labelledby="lwm-t" hidden><div class="lwm-in"><div class="lwm-hd"><div><h2 id="lwm-t"></h2></div><div class="lwm-acts"><a class="btn gh sm lwm-page" href="#">See the industry page</a><button class="lwm-x" type="button" aria-label="Close live preview">✕</button></div></div><div class="lwm-body"></div></div></div>'''
 FAQ = [
  ("How much does a website cost?","Our Starter Website is $300 flat rate and provides a professional single-page website. Our AI SEO + AEO Website is $500 flat rate and adds words and structure designed to help search engines and answer engines understand your business. Websites are yours to own, and ongoing growth services are optional."),
  ("Can I see a website preview before paying?","Yes. RGWebD offers a free website preview, with payment due only when your domain goes live."),
@@ -192,10 +201,6 @@ def home():
     random.seed(7)
     a = rows[:]; random.shuffle(a)
     r1 = a[:20]; r2 = a[20:]
-    cl = CL[:]
-    # weave live client phones into the strip
-    for i,c in enumerate(cl[:5]): r1.insert(2+i*4, dict(c, live=True))
-    for i,c in enumerate(cl[5:]): r2.insert(1+i*5, dict(c, live=True))
     def strip_row(lst, first=False):
         items = "".join(phone(x, lazy=not(first and j<6), live=x.get("live",False)) for j,x in enumerate(lst))
         dup = "".join(phone(x, live=x.get("live",False)) for x in lst).replace('<a class="ph"','<a class="ph" tabindex="-1" aria-hidden="true"')
@@ -212,14 +217,14 @@ def home():
 <p class="lead">RGWebD builds fast, custom websites for local businesses.<span class="l2"> Send your Google or Facebook link and see your new site before you pay a cent.</span></p>
 <div class="ctas">{btn_prev("pr xl")}<a class="btn gh xl" href="@/work/">Find your industry</a></div>
 </div>
-<div class="strip" role="region" aria-label="Real websites built by RGWebD, scrolling"><div class="tilt"><div class="row" style="--d:110s">{strip_row(r1, True)}</div><div class="row rev" style="--d:130s">{strip_row(r2)}</div></div></div><div class="hstats" aria-label="At a glance"><span><b>{len(rows)}</b>industries previewed</span><span><b>{len(CL)}</b>live client sites</span><span><b>$0</b>until it's live</span><span><b>24/7</b>call or text</span></div></section>
+<div class="strip" role="region" aria-label="Real websites built by RGWebD, scrolling"><div class="tilt"><div class="row" style="--d:110s">{strip_row(r1, True)}</div><div class="row rev" style="--d:130s">{strip_row(r2)}</div></div></div><div class="hstats" aria-label="At a glance"><span><b>{len(rows)}</b>industries previewed</span><span><b>$300</b>flat-rate start</span><span><b>$0</b>until it's live</span><span><b>24/7</b>call or text</span></div></section>
 <div class="band" aria-hidden="true"><div class="row">{band}{band}</div></div>
 
 <section class="sec" id="find"><div class="wrap"><div class="finder">
 <div data-r><span class="kick">Find your industry</span><h2>Try a site built for a business <span class="gt">like yours.</span></h2><p class="lead">Pick your trade and the real demo loads right here. Scroll it, tap it, click around. It's a live website, not a picture.</p>
 <div class="fbox"><label for="finder">What kind of business do you run?</label><div class="sel"><select id="finder">{opts}</select></div>
 <div class="chips" style="margin-top:16px">{"".join(f'<button type="button" class="chip" data-pick="{r["k"]}" aria-pressed="{str(r["k"]=="roofing").lower()}">{E(r["ind"])}</button>' for r in featured)}<a class="chip" href="@/work/">All {len(rows)} →</a></div>
-<div class="fres" id="fres" aria-live="polite"><span class="tag cp">Concept preview</span><h3 id="fres-h">Websites for {E(first["aud"])}</h3><p id="fres-p">{E(first["pitch"])}</p><p class="fres-b" id="fres-b">Demo: <b>{E(first["biz"])}</b>, {E(first["city"])}</p>
+<div class="fres" id="fres" aria-live="polite"><h3 id="fres-h">Websites for {E(first["aud"])}</h3><p id="fres-p">{E(first["pitch"])}</p><p class="fres-b" id="fres-b">Demo: <b>{E(first["biz"])}</b>, {E(first["city"])}</p>
 <div class="ctas"><a class="btn pr sm" id="fres-page" href="@/{first["page"]}/">See the {E(first["ind"].lower())} page</a><button class="btn gh sm" type="button" id="fres-expand">⤢ Open live demo</button></div></div></div></div>
 <div class="fwin" data-r>{lw(first["demo"], first["k"], first["biz"], mode="phone", cls="lw-fin")}</div>
 <script type="application/json" id="inddata">{inddata}</script></div></div></section>
@@ -232,9 +237,8 @@ def home():
 {pkg_cards(lite=True)}{promise()}
 <div class="ctas" style="justify-content:center;margin-top:34px"><a class="btn gh" href="@/pricing/">Compare everything in each package</a><a class="btn gh" href="@/grow/">Monthly plans &amp; add-ons →</a></div></div></section>
 
-<section class="sec" id="live" style="padding-top:30px"><div class="wrap">{sec_h("Live client sites","Real businesses. <span class=gt>Live domains.</span>","Paying clients whose sites are up and running today. Tap any card to open the site.")}
-<div class="lgrid">{"".join(ccard(c) for c in CL[:6])}</div><div class="ctas" style="margin-top:30px"><a class="btn gh" href="@/work/">See all work</a></div></div></section>
 
+{audit_home()}
 <section class="sec" id="preview"><div class="wrap"><div class="fwrap">
 <div data-r><span class="kick">Free website preview</span><h2>Two things and <span class="gt">you're on the list.</span></h2><p class="lead">Your business name and your Google or Facebook link. That's all Reese needs to start building your preview.</p>
 <ul class="checks"><li><span><b>No deposit.</b> Payment is due only when your domain goes live.</span></li><li><span><b>Built from your real info.</b> Your services, photos and details from your profile.</span></li><li><span><b>Yours to keep.</b> Once it's live, the website is yours.</span></li></ul></div>
@@ -250,18 +254,16 @@ def work():
     chips = '<button class="chip" data-g="all" aria-pressed="true">All</button>' + "".join(f'<button class="chip" data-g="{i}" aria-pressed="false">{E(g)}</button>' for i,g in enumerate(GROUPS))
     opts = '<option value="">Every industry</option>' + "".join(f'<option value="{r["k"]}">{E(r["ind"])}</option>' for r in inds)
     body = f'''<section class="phero"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="@/">Home</a><span>/</span><span>Work</span></nav>
-<span class="kick">Find your industry</span><h1>{len(rows)} industries. <span class="gt">One look at yours.</span></h1><p class="lead">Filter by trade to see a concept preview built for a business like yours, then open the live demo on your phone. Scroll down for live client sites.</p></div></section>
+<span class="kick">Find your industry</span><h1>{len(rows)} industries. <span class="gt">One look at yours.</span></h1><p class="lead">Filter by trade to see a site built for a business like yours, then tap any card to try the real website right here.</p></div></section>
 <section class="sec" style="padding-top:10px"><div class="wrap" id="gallery">
 <div class="gtools"><div class="chips" role="group" aria-label="Filter by category">{chips}</div>
 <div style="display:flex;gap:12px;flex-wrap:wrap;flex:1 1 360px;justify-content:flex-end"><div class="sel" style="flex:1 1 200px;max-width:260px"><label class="sr" for="gi">Industry</label><select id="gi" style="height:48px;font-size:15px;border-radius:999px">{opts}</select></div>
 <div class="gsearch"><label class="sr" for="gq">Search</label>{ICON["search"]}<input id="gq" type="search" placeholder="Search a trade or city"></div></div></div>
 <p class="gcount" id="gcount" aria-live="polite"></p>
-<div class="grid">{"".join(card(r) for r in rows)}</div><p class="empty" id="gempty" hidden>No match yet. Your industry can still get a free preview. <a href="@/contact/#preview">Request yours →</a></p>
-<p class="note" style="margin-top:30px">Concept previews are design samples built from public business information to show what a site for each industry can look like. Those businesses are not necessarily RGWebD clients.</p></div></section>
-<section class="sec" id="live"><div class="wrap">{sec_h("Live client sites","Up and running <span class=gt>on their own domains.</span>","Websites built for paying clients. Tap any card to open the live site.")}<div class="lgrid">{"".join(ccard(c) for c in CL)}</div></div></section>
+<div class="grid">{"".join(card(r) for r in rows)}</div><p class="empty" id="gempty" hidden>No match yet. Your industry can still get a free preview. <a href="@/contact/#preview">Request yours →</a></p></div></section>
 {cta_band("Don't see your trade? <span class=gt>Get a free preview anyway.</span>","Every business gets its own custom build. Send your link and see yours.","YOURS")}'''
-    ld=[crumbs_ld([("Home",""),("Work","work/")]),{"@type":"CollectionPage","name":"RGWebD work: concept previews and live client sites","url":BASE+"work/","hasPart":[{"@type":"CreativeWork","name":c["biz"]+" website","url":c["demo"]} for c in CL]}]
-    page("work/","Website Examples by Industry: 40 Concept Previews + Live Client Sites | RGWebD","Browse website examples for 40 local industries, from roofers and HVAC to restaurants and law firms, plus live client sites built by RGWebD in Orange Park, FL.",body,"work/",ld)
+    ld=[crumbs_ld([("Home",""),("Work","work/")]),{"@type":"CollectionPage","name":"RGWebD website examples by industry","url":BASE+"work/"}]
+    page("work/",f"Website Examples by Industry: {len(rows)} Local Business Websites | RGWebD","Browse website examples for local industries, from roofers and HVAC to restaurants and law firms, built by RGWebD in Orange Park, FL. Try each site live.",body,"work/",ld)
 
 def pricing():
     body = f'''<section class="phero"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="@/">Home</a><span>/</span><span>Pricing</span></nav>
@@ -321,7 +323,7 @@ def areas():
     body = f'''<section class="phero"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="@/">Home</a><span>/</span><span>Service areas</span></nav>
 <span class="kick">Where we work</span><h1>Remote nationwide. <span class="gt">Locally focused.</span></h1><p class="lead">Based in Orange Park, with dedicated local coverage across Clay, Duval and St. Johns counties and Northeast Florida.</p></div></section>
 <section class="sec" style="padding-top:10px"><div class="wrap"><div class="areas">{"".join(f'<div data-r style="--dl:{(i%6)*.05}s">{E(a)}<span>FL</span></div>' for i,a in enumerate(AREAS))}</div>
-<p class="callout" style="margin-top:34px">Outside Northeast Florida? RGWebD works remotely with businesses nationwide, including live client sites in Arizona and Central Florida.</p></div></section>
+<p class="callout" style="margin-top:34px">Outside Northeast Florida? RGWebD works remotely with businesses nationwide.</p></div></section>
 <section class="sec" style="padding-top:10px"><div class="wrap">{sec_h("Websites by industry","Local sites for every trade.")}<div class="more">{"".join(f'<a href="@/{r["page"]}/">{E(r["aud"])}</a>' for r in sorted(rows,key=lambda r:r["aud"]))}</div></div></section>
 {cta_band("Local business in <span class=gt>Northeast Florida?</span>","Reese is in Orange Park and answers 24/7. Send your link for a free preview.","904")}'''
     page("service-areas/","Web Design Service Areas: Orange Park, Jacksonville & Northeast Florida | RGWebD","RGWebD builds websites and does local SEO for businesses in Orange Park, Jacksonville, Jacksonville Beach, St. Augustine, Fleming Island, Middleburg, Ponte Vedra and more.",body,"service-areas/",[crumbs_ld([("Home",""),("Service areas","service-areas/")])])
@@ -347,10 +349,10 @@ def industry(r):
 <div class="iherox"><div class="ihero1"><span class="kick">Websites for {E(low)}</span><h1>Websites for {E(aud)} in <span class="gt">Jacksonville &amp; Orange Park</span></h1><p class="lead">{E(r["pitch"])}</p>
 <div class="offer"><span><b>$300</b> flat-rate website</span><span><b>Free</b> preview first</span><span>Pay when it's <b>live</b></span><span><b>You</b> own it</span></div>
 <div class="ctas">{btn_prev("pr xl")}{btn_text("gh xl")}</div></div>
-<div class="ilive" data-r><div class="ilive-h"><span class="tag cp">Concept preview · live demo</span><span>Scroll and click: this is the real {E(r["ind"].lower())} demo running right here.</span></div>{lw(r["demo"], r["k"], r["biz"], cls="lw-ind")}</div></div></div></section>
+<div class="ilive" data-r><div class="ilive-h"><span>Scroll and click: this is the real {E(r["ind"].lower())} demo running right here.</span></div>{lw(r["demo"], r["k"], r["biz"], cls="lw-ind")}</div></div></div></section>
 <section class="sec" style="padding-top:30px"><div class="wrap"><div class="two">
-<div data-r><span class="kick">The {E(r["ind"].lower())} concept preview</span><h2>{E(r["biz"])}</h2><p class="lead">{E(r["city"])}. A concept preview Reese built to show what a modern {E(r["ind"].lower())} website can look like: custom design, real business info, tap-to-call and a layout that works on any phone.</p>
-<div class="ctas"><a class="btn gh" href="{r["demo"]}" target="_blank" rel="noopener">Open full site in a new tab ↗</a><span class="tag cp">Concept preview · not a client site</span></div></div>
+<div data-r><span class="kick">The {E(r["ind"].lower())} example</span><h2>{E(r["biz"])}</h2><p class="lead">{E(r["city"])}. A site Reese built to show what a modern {E(r["ind"].lower())} website can look like: custom design, real business info, tap-to-call and a layout that works on any phone.</p>
+<div class="ctas"><a class="btn gh" href="{r["demo"]}" target="_blank" rel="noopener">Open full site in a new tab ↗</a></div></div>
 <div data-r><h3>What a site for {E(low)} needs</h3><div class="needs n2">{"".join(f'<div><span class="i">0{i+1}</span><p>{E(n)}</p></div>' for i,n in enumerate(r["needs"]))}</div></div></div></div></section>
 <section class="sec" style="padding-top:20px"><div class="wrap"><div class="launch"><div>{sec_h("How it works","Your preview first. <span class=gt>Payment last.</span>")}{steps_html()}</div>
 <div data-r><span class="kick">Pick your rung</span>{pkg_cards(lite=True).replace('class="pk lite"','class="pk lite p2"')}<p style="margin-top:18px"><a href="@/pricing/" style="color:var(--co);font-weight:700">Compare everything in each package →</a></p></div></div></div></section>
@@ -379,10 +381,10 @@ def extras():
     L+=["## Website packages (flat rate)"]+[f"- {p['rung']}: {p['name']}, ${p['price']:,}. {p['blurb']}" for p in PACKAGES]+["- Custom websites (booking, payments, portals, integrations): call for pricing.",""]
     L+=["## Optional monthly plans"]+[f"- {p['name']}: ${p['price']}/month. {p['tag']}" for p in PLANS]
     L+=["","## Other services","- Ads: Ad Landing Page & Tracking $750 one time; ad spend separate.","- Google Maps SEO, Apple Maps SEO, Local SEO + AEO."]+[f"- {n}: {s} {m}".strip() for n,s,m,_,_ in LEADFLOW+CONCIERGE]+["- RG Business Hub: $750+ with a website package, $1,500+ standalone.",""]
+    L+=["## Free website audit",f"- Free, read-only audit with a scored, client-ready report: {BASE}free-audit/"]+[f"- {v[1]}: {BASE}audit/{s}/" for s,v in AUDIT_PAGES.items()]+[""]
     L+=["## Service areas",", ".join(AREAS)+" (FL). Works remotely nationwide.",""]
     L+=["## Pages"]+[f"- [{t}]({BASE+p})" for p,t in PAGES]
-    L+=["","## Live client sites"]+[f"- {c['biz']}: {c['demo']}" for c in CL]
-    L+=["","## Concept previews by industry (design samples, not client work)"]+[f"- {r['ind']}: {r['biz']} — {r['demo']}" for r in rows]
+    L+=["","## Website examples by industry"]+[f"- {r['ind']}: {r['biz']} — {r['demo']}" for r in rows]
     open(os.path.join(OUT,"llms.txt"),"w").write("\n".join(L)+"\n")
     open(os.path.join(OUT,".nojekyll"),"w").write("")
 
@@ -396,6 +398,58 @@ def assets():
     im.resize((512,512),Image.LANCZOS).save(os.path.join(OUT,"assets/logo-512.png"))
     shutil.copy("src/og.png",os.path.join(OUT,"assets/og.png"))
 
+from audit_data import SAMPLE, AUDIT_CATS, AUDIT_PAGES
+
+def score_cls(v): return "bad" if v<50 else ("mid" if v<80 else "good")
+def report_card():
+    S=SAMPLE
+    bars="".join(f'<li><span class="rc-n">{E(n)}</span><span class="rc-bar {score_cls(v)}" style="--v:{v}"><i></i></span><b class="rc-v">{v}</b></li>' for n,v in S["cats"])
+    top="".join(f"<li>{E(t)}</li>" for t in S["top"])
+    return f'''<div class="rc" data-r><div class="rc-hd"><span class="rc-lab">Sample report (business name hidden)</span><span class="rc-biz" aria-hidden="true">████████ ███████</span></div>
+<div class="rc-top"><div class="rc-ring" style="--v:{S["overall"]}" role="img" aria-label="Overall score {S["overall"]} out of 100"><b>{S["overall"]}</b><span>/100</span></div>
+<div class="rc-counts"><div class="c-bad"><b>{S["critical"]}</b>critical</div><div class="c-mid"><b>{S["improve"]}</b>to improve</div><div class="c-good"><b>{S["passing"]}</b>passing</div></div></div>
+<ul class="rc-cats">{bars}</ul><div class="rc-pri"><h4>Top priorities</h4><ol>{top}</ol></div>
+<p class="rc-note">AI chatbot visibility is based on a small sample of AI answers at the time of the audit. Results vary and can't be guaranteed.</p></div>'''
+
+def cat_grid(link=True):
+    out=[]
+    for i,(n,d,slug) in enumerate(AUDIT_CATS):
+        inner=f'<span class="ac-i">{i+1:02d}</span><h3>{E(n)}</h3><p>{E(d)}</p>'
+        out.append(f'<a class="ac" href="@/audit/{slug}/" data-r style="--dl:{(i%4)*.05}s">{inner}<span class="ac-more">What we check →</span></a>' if slug and link else f'<div class="ac" data-r style="--dl:{(i%4)*.05}s">{inner}</div>')
+    return '<div class="acg">'+"".join(out)+'</div>'
+
+def audit_home():
+    return f'''<section class="sec" id="audit"><div class="wrap"><div class="aud-h">{sec_h("Free website audit","What our free website audit <span class=gt>checks.</span>","Already have a site? Find out what's holding it back in Google, maps and AI search, with every fix written out in plain English.")}<div class="ctas" data-r>{f'<a class="btn pr xl" href="@/free-audit/">Get your free audit</a>'}</div></div>
+<div class="aud-g"><div>{cat_grid()}</div>{report_card()}</div></div></section>'''
+
+def free_audit():
+    faq=[(q,a) for p in ("ai-search-visibility","technical-seo","google-business-profile-local-seo") for q,a in AUDIT_PAGES[p][7][:2]]
+    body=f'''<section class="phero"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="@/">Home</a><span>/</span><span>Free audit</span></nav>
+<span class="kick">Free website audit · No obligation</span><h1>See what's holding <span class="gt">your site back.</span></h1><p class="lead">Technical SEO, AI search, speed, structured data, local SEO, lead capture and tracking, checked and scored, with every fix written out. Free, and no passwords needed.</p></div></section>
+<section class="sec" id="request" style="padding-top:10px"><div class="wrap"><div class="fwrap">
+<div data-r><span class="kick">Request your audit</span><h2 style="font-size:clamp(30px,3.4vw,46px)">Send your link. <span class="gt">Get the report.</span></h2><ul class="checks"><li><span><b>Free.</b> No obligation and no payment details.</span></li><li><span><b>No passwords.</b> The audit checks what's publicly visible.</span></li><li><span><b>Plain English.</b> A client-ready report with a share link, a PDF and the fixes in order.</span></li><li><span><b>No website yet?</b> Send your Google or Facebook link and get a <a href="@/contact/#preview">free preview</a> instead.</span></li></ul></div>
+<div data-r>{preview_form("audit", audit=True)}</div></div></div></section>
+<section class="sec" style="padding-top:10px"><div class="wrap"><div class="aud-g rev"><div>{sec_h("What you get","A scored report, <span class=gt>fixes first.</span>","Every audit scores each category out of 100, counts critical issues, things to improve and checks you pass, and lists the top priorities to fix first.")}<p class="note">Below is a real report with the business name hidden.</p></div>{report_card()}</div></div></section>
+<section class="sec" style="padding-top:10px"><div class="wrap">{sec_h("What we check","Eight areas, <span class=gt>one report.</span>")}{cat_grid()}</div></section>
+<section class="sec" style="padding-top:10px"><div class="wrap">{sec_h("FAQ","Audit questions, answered.","",True)}{faq_html(faq)}</div></section>
+{cta_band("Find the fixes <span class=gt>before your competitors do.</span>","Send your website or Google link. Reese will text or call with your free audit.","AUDIT").replace("Free preview · Pay when it's live","Free website audit").replace('href="@/contact/#preview">'+ICON["spark"]+'Get my free preview','href="#request">'+ICON["spark"]+'Get your free audit')}'''
+    ld=[crumbs_ld([("Home",""),("Free audit","free-audit/")]),faq_ld(faq),{"@type":"Service","name":"Free website audit","serviceType":"Website SEO audit","provider":{"@id":BASE+"#org"},"areaServed":"United States","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free audit of technical SEO, AI search readiness, speed, structured data, local SEO, lead capture and ads tracking, with a client-ready report."}]
+    page("free-audit/","Free Website Audit: SEO, AI Search, Speed & Local SEO | RGWebD","Get a free website audit from RGWebD in Orange Park, FL: technical SEO, AI search readiness, speed, structured data, local SEO, lead capture and tracking, scored with fixes.",body,"free-audit/",ld)
+
+def audit_page(slug):
+    h1,short,title,desc,intro,checks,why,faqs=AUDIT_PAGES[slug]
+    others="".join(f'<a href="@/audit/{s}/">{E(v[1])}</a>' for s,v in AUDIT_PAGES.items() if s!=slug)
+    body=f'''<section class="phero"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="@/">Home</a><span>/</span><a href="@/free-audit/">Free audit</a><span>/</span><span>{E(short)}</span></nav>
+<span class="kick">Free audit · {E(short)}</span><h1>{E(h1)}</h1><p class="lead">{E(intro)}</p><div class="ctas" style="margin-top:26px"><a class="btn pr xl" href="@/free-audit/#request">Get your free audit</a>{btn_text("gh xl")}</div></div></section>
+<section class="sec" style="padding-top:20px"><div class="wrap"><div class="two">
+<div data-r><span class="kick">What we check</span><h2>{E(short)}: the checklist</h2><ul class="checks">{"".join(f"<li><span>{E(c)}</span></li>" for c in checks)}</ul></div>
+<div data-r><span class="kick">Why it matters</span><h2>Why it matters</h2><p class="lead">{E(why)}</p><p class="note">The audit is free and read-only. It checks what's publicly visible and doesn't need any passwords.</p></div></div></div></section>
+<section class="sec" style="padding-top:10px"><div class="wrap">{sec_h("FAQ",E(short)+": quick answers","",True)}{faq_html(faqs)}</div></section>
+<section class="sec" style="padding-top:10px"><div class="wrap">{sec_h("The full audit","Everything else we check")}<div class="more">{others}<a href="@/free-audit/">The full free audit</a></div></div></section>
+{cta_band("Get your <span class=gt>free audit.</span>","Send your website or Google link and Reese will follow up with a scored report and the fixes in order.","AUDIT").replace("Free preview · Pay when it's live","Free website audit").replace('href="@/contact/#preview">'+ICON["spark"]+'Get my free preview','href="@/free-audit/#request">'+ICON["spark"]+'Get your free audit')}'''
+    ld=[crumbs_ld([("Home",""),("Free audit","free-audit/"),(short,f"audit/{slug}/")]),faq_ld(faqs),{"@type":"Service","name":f"{short} audit","serviceType":"Website audit","description":desc,"provider":{"@id":BASE+"#org"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}]
+    page(f"audit/{slug}/",title,desc,body,"",ld)
+
 if __name__=="__main__":
     for f in os.listdir(OUT):
         p=os.path.join(OUT,f)
@@ -403,5 +457,7 @@ if __name__=="__main__":
         shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
     assets(); home(); work(); pricing(); grow(); areas(); contact()
     for r in rows: industry(r)
+    free_audit()
+    for s in AUDIT_PAGES: audit_page(s)
     notfound(); extras()
     print(len(PAGES),"pages")

@@ -3,18 +3,16 @@ def work():
     chips = '<button class="chip" data-g="all" aria-pressed="true">All</button>' + "".join(f'<button class="chip" data-g="{i}" aria-pressed="false">{E(g)}</button>' for i,g in enumerate(GROUPS))
     opts = '<option value="">Every industry</option>' + "".join(f'<option value="{r["k"]}">{E(r["ind"])}</option>' for r in inds)
     body = f'''<section class="phero"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="@/">Home</a><span>/</span><span>Work</span></nav>
-<span class="kick">Find your industry</span><h1>{len(rows)} industries. <span class="gt">One look at yours.</span></h1><p class="lead">Filter by trade to see a concept preview built for a business like yours, then open the live demo on your phone. Scroll down for live client sites.</p></div></section>
+<span class="kick">Find your industry</span><h1>{len(rows)} industries. <span class="gt">One look at yours.</span></h1><p class="lead">Filter by trade to see a site built for a business like yours, then tap any card to try the real website right here.</p></div></section>
 <section class="sec" style="padding-top:10px"><div class="wrap" id="gallery">
 <div class="gtools"><div class="chips" role="group" aria-label="Filter by category">{chips}</div>
 <div style="display:flex;gap:12px;flex-wrap:wrap;flex:1 1 360px;justify-content:flex-end"><div class="sel" style="flex:1 1 200px;max-width:260px"><label class="sr" for="gi">Industry</label><select id="gi" style="height:48px;font-size:15px;border-radius:999px">{opts}</select></div>
 <div class="gsearch"><label class="sr" for="gq">Search</label>{ICON["search"]}<input id="gq" type="search" placeholder="Search a trade or city"></div></div></div>
 <p class="gcount" id="gcount" aria-live="polite"></p>
-<div class="grid">{"".join(card(r) for r in rows)}</div><p class="empty" id="gempty" hidden>No match yet. Your industry can still get a free preview. <a href="@/contact/#preview">Request yours →</a></p>
-<p class="note" style="margin-top:30px">Concept previews are design samples built from public business information to show what a site for each industry can look like. Those businesses are not necessarily RGWebD clients.</p></div></section>
-<section class="sec" id="live"><div class="wrap">{sec_h("Live client sites","Up and running <span class=gt>on their own domains.</span>","Websites built for paying clients. Tap any card to open the live site.")}<div class="lgrid">{"".join(ccard(c) for c in CL)}</div></div></section>
+<div class="grid">{"".join(card(r) for r in rows)}</div><p class="empty" id="gempty" hidden>No match yet. Your industry can still get a free preview. <a href="@/contact/#preview">Request yours →</a></p></div></section>
 {cta_band("Don't see your trade? <span class=gt>Get a free preview anyway.</span>","Every business gets its own custom build. Send your link and see yours.","YOURS")}'''
-    ld=[crumbs_ld([("Home",""),("Work","work/")]),{"@type":"CollectionPage","name":"RGWebD work: concept previews and live client sites","url":BASE+"work/","hasPart":[{"@type":"CreativeWork","name":c["biz"]+" website","url":c["demo"]} for c in CL]}]
-    page("work/","Website Examples by Industry: 40 Concept Previews + Live Client Sites | RGWebD","Browse website examples for 40 local industries, from roofers and HVAC to restaurants and law firms, plus live client sites built by RGWebD in Orange Park, FL.",body,"work/",ld)
+    ld=[crumbs_ld([("Home",""),("Work","work/")]),{"@type":"CollectionPage","name":"RGWebD website examples by industry","url":BASE+"work/"}]
+    page("work/",f"Website Examples by Industry: {len(rows)} Local Business Websites | RGWebD","Browse website examples for local industries, from roofers and HVAC to restaurants and law firms, built by RGWebD in Orange Park, FL. Try each site live.",body,"work/",ld)
 
 def pricing():
     body = f'''<section class="phero"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="@/">Home</a><span>/</span><span>Pricing</span></nav>
@@ -74,7 +72,7 @@ def areas():
     body = f'''<section class="phero"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="@/">Home</a><span>/</span><span>Service areas</span></nav>
 <span class="kick">Where we work</span><h1>Remote nationwide. <span class="gt">Locally focused.</span></h1><p class="lead">Based in Orange Park, with dedicated local coverage across Clay, Duval and St. Johns counties and Northeast Florida.</p></div></section>
 <section class="sec" style="padding-top:10px"><div class="wrap"><div class="areas">{"".join(f'<div data-r style="--dl:{(i%6)*.05}s">{E(a)}<span>FL</span></div>' for i,a in enumerate(AREAS))}</div>
-<p class="callout" style="margin-top:34px">Outside Northeast Florida? RGWebD works remotely with businesses nationwide, including live client sites in Arizona and Central Florida.</p></div></section>
+<p class="callout" style="margin-top:34px">Outside Northeast Florida? RGWebD works remotely with businesses nationwide.</p></div></section>
 <section class="sec" style="padding-top:10px"><div class="wrap">{sec_h("Websites by industry","Local sites for every trade.")}<div class="more">{"".join(f'<a href="@/{r["page"]}/">{E(r["aud"])}</a>' for r in sorted(rows,key=lambda r:r["aud"]))}</div></div></section>
 {cta_band("Local business in <span class=gt>Northeast Florida?</span>","Reese is in Orange Park and answers 24/7. Send your link for a free preview.","904")}'''
     page("service-areas/","Web Design Service Areas: Orange Park, Jacksonville & Northeast Florida | RGWebD","RGWebD builds websites and does local SEO for businesses in Orange Park, Jacksonville, Jacksonville Beach, St. Augustine, Fleming Island, Middleburg, Ponte Vedra and more.",body,"service-areas/",[crumbs_ld([("Home",""),("Service areas","service-areas/")])])

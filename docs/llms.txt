@@ -29,12 +29,22 @@
 - Custom AI Workflows: Quoted separately
 - RG Business Hub: $750+ with a website package, $1,500+ standalone.
 
+## Free website audit
+- Free, read-only audit with a scored, client-ready report: https://rgwebd.github.io/rgwebdnew1/free-audit/
+- AI search visibility: https://rgwebd.github.io/rgwebdnew1/audit/ai-search-visibility/
+- Local SEO: https://rgwebd.github.io/rgwebdnew1/audit/google-business-profile-local-seo/
+- Speed & mobile: https://rgwebd.github.io/rgwebdnew1/audit/website-speed-mobile/
+- Technical SEO: https://rgwebd.github.io/rgwebdnew1/audit/technical-seo/
+- Structured data: https://rgwebd.github.io/rgwebdnew1/audit/structured-data-schema/
+- Lead capture: https://rgwebd.github.io/rgwebdnew1/audit/lead-capture/
+- Ads & tracking: https://rgwebd.github.io/rgwebdnew1/audit/ads-tracking/
+
 ## Service areas
 Orange Park, Jacksonville, Jacksonville Beach, St. Augustine, Fleming Island, Middleburg, Green Cove Springs, Ponte Vedra Beach, Atlantic Beach, Neptune Beach, Mandarin, Oakleaf Plantation, Julington Creek, Nocatee (FL). Works remotely nationwide.
 
 ## Pages
 - [Web Design & Local SEO in Orange Park, FL | $300 Websites You Own | RGWebD](https://rgwebd.github.io/rgwebdnew1/)
-- [Website Examples by Industry: 40 Concept Previews + Live Client Sites | RGWebD](https://rgwebd.github.io/rgwebdnew1/work/)
+- [Website Examples by Industry: 39 Local Business Websites | RGWebD](https://rgwebd.github.io/rgwebdnew1/work/)
 - [Website Pricing: $300, $500, $700 & $1,000 Flat Rate | RGWebD](https://rgwebd.github.io/rgwebdnew1/pricing/)
 - [Monthly SEO Plans, Ads, LeadFlow, AI Concierge & Business Hub | RGWebD](https://rgwebd.github.io/rgwebdnew1/grow/)
 - [Web Design Service Areas: Orange Park, Jacksonville & Northeast Florida | RGWebD](https://rgwebd.github.io/rgwebdnew1/service-areas/)
@@ -58,7 +68,6 @@ Orange Park, Jacksonville, Jacksonville Beach, St. Augustine, Fleming Island, Mi
 - [Websites for Outdoor Kitchen Builders in Jacksonville & Orange Park, FL | $300 | RGWebD](https://rgwebd.github.io/rgwebdnew1/websites-for-outdoor-kitchen-builders/)
 - [Websites for Contractors & Remodelers in Jacksonville & Orange Park, FL | $300 | RGWebD](https://rgwebd.github.io/rgwebdnew1/websites-for-contractors-and-remodelers/)
 - [Websites for Custom Interior & Cabinet Shops in Jacksonville & Orange Park, FL | $300 | RGWebD](https://rgwebd.github.io/rgwebdnew1/websites-for-custom-interior-and-cabinet-shops/)
-- [Websites for Handymen & Home Repair in Jacksonville & Orange Park, FL | $300 | RGWebD](https://rgwebd.github.io/rgwebdnew1/websites-for-handymen-and-home-repair/)
 - [Websites for Junk Removal Companies in Jacksonville & Orange Park, FL | $300 | RGWebD](https://rgwebd.github.io/rgwebdnew1/websites-for-junk-removal-companies/)
 - [Websites for Towing Companies in Jacksonville & Orange Park, FL | $300 | RGWebD](https://rgwebd.github.io/rgwebdnew1/websites-for-towing-companies/)
 - [Websites for Moving Companies in Jacksonville & Orange Park, FL | $300 | RGWebD](https://rgwebd.github.io/rgwebdnew1/websites-for-moving-companies/)
@@ -79,29 +88,26 @@ Orange Park, Jacksonville, Jacksonville Beach, St. Augustine, Fleming Island, Mi
 - [Websites for Diesel Repair Shops in Jacksonville & Orange Park, FL | $300 | RGWebD](https://rgwebd.github.io/rgwebdnew1/websites-for-diesel-repair-shops/)
 - [Websites for Carpet Cleaners in Jacksonville & Orange Park, FL | $300 | RGWebD](https://rgwebd.github.io/rgwebdnew1/websites-for-carpet-cleaners/)
 - [Websites for Coffee Shops in Jacksonville & Orange Park, FL | $300 | RGWebD](https://rgwebd.github.io/rgwebdnew1/websites-for-coffee-shops/)
+- [Free Website Audit: SEO, AI Search, Speed & Local SEO | RGWebD](https://rgwebd.github.io/rgwebdnew1/free-audit/)
+- [How to Show Up in ChatGPT & AI Search: AEO Audit | RGWebD](https://rgwebd.github.io/rgwebdnew1/audit/ai-search-visibility/)
+- [Google Business Profile & Local SEO Audit | Free | RGWebD](https://rgwebd.github.io/rgwebdnew1/audit/google-business-profile-local-seo/)
+- [Website Speed & Mobile Audit + Local Competition Check | RGWebD](https://rgwebd.github.io/rgwebdnew1/audit/website-speed-mobile/)
+- [Technical SEO Audit: Indexing, Sitemaps, Canonicals & Titles | RGWebD](https://rgwebd.github.io/rgwebdnew1/audit/technical-seo/)
+- [Structured Data & Schema Markup Audit (JSON-LD) | RGWebD](https://rgwebd.github.io/rgwebdnew1/audit/structured-data-schema/)
+- [Lead Capture Audit: Forms, Click-to-Call, CTAs & Booking | RGWebD](https://rgwebd.github.io/rgwebdnew1/audit/lead-capture/)
+- [Ads & Conversion Tracking Audit: Google Ads, Tags & Pixels | RGWebD](https://rgwebd.github.io/rgwebdnew1/audit/ads-tracking/)
 
-## Live client sites
-- Shishu Matcha: https://www.shishumatcha.com
-- Get Gutters Jax: https://www.getguttersjax.com
-- Pirates Bay St Aug: https://thepiratesbaystaug.com
-- Pirates Bay Smoke Shop: https://thepiratesbayjax.com
-- Legacy Premier Painting: https://legacypremierpainting.com
-- God Fearing Sisters Services: https://godfearingsisters.com
-- Perfection in Paint: https://www.perfectioninpaint.com
-- Boardman Lawn Care Hub: https://boardmanlawncare.com
-- Grasshopper Earth Services: https://grasshopperearthservice.com
-
-## Concept previews by industry (design samples, not client work)
+## Website examples by industry
 - Law firm: The Cobb Law Firm, P.A. — https://rgwebd.github.io/cobblawfirm/
 - Elder law: Poucher Law (Allen L. Poucher, Jr., P.A.) — https://rgwebd.github.io/poucherlaw-demo/
 - Title company: Santoro Title (Thomas C. Santoro Title Services) — https://rgwebd.github.io/santorotitle-demo/
-- Dental: Prime Care Dental — https://rgwebd.github.io/primecaredental-demo/
+- Dental: McAlpin Dental Group — https://rgwebd.github.io/mcalpindental-demo/
 - Roofing: Keith Stern Roofing — https://rgwebd.github.io/keithsternroofing/
 - Plumbing: Don Harris Plumbing — https://rgwebd.github.io/donharrisplumbing-demo/
 - HVAC: Air Element AC & Heating — https://rgwebd.github.io/airelementac/
-- Auto repair: Dave Mays Automotive — https://rgwebd.github.io/davemaysautomotive-demo/
+- Auto repair: Gary's Car Craft — https://rgwebd.github.io/garyscarcraft/
 - Mobile mechanic: 904 Mobile Auto Repair — https://rgwebd.github.io/904mobileautorepair-demo/
-- Auto body & paint: Viverette's Paint & Body Shop — https://rgwebd.github.io/viverettespaintandbody-demo/
+- Auto body & paint: Mario's Collision Center — https://rgwebd.github.io/marios-collision-center/
 - Pressure washing: Saint Pressure Washing — https://rgwebd.github.io/saintpressurewashing/
 - Landscaping & tree: Florida State Tree & Landscaping — https://rgwebd.github.io/floridastatetree-demo/
 - Pavers & hardscape: North Pavers Hardscape — https://rgwebd.github.io/northpavers-luxe/
@@ -111,12 +117,11 @@ Orange Park, Jacksonville, Jacksonville Beach, St. Augustine, Fleming Island, Mi
 - Outdoor kitchens: Outdoor Kitchens by Design — https://rgwebd.github.io/outdoorkitchensbydesign/
 - Construction & remodel: L&D Danny's New Building and Renovations — https://rgwebd.github.io/lddannys/
 - Custom interiors: H&T Custom Interiors — https://rgwebd.github.io/htcustominteriors/
-- Home repair: Phoenix Delta — https://rgwebd.github.io/phoenixdelta/
 - Junk removal: Heavy Haulers & Junk Removal — https://rgwebd.github.io/heavyhaulers/
 - Towing: G Towing & Wrecker Service — https://rgwebd.github.io/gtowing/
 - Movers: Mike's Miracle Movers — https://rgwebd.github.io/mikesmiraclemovers-demo/
 - Barbershop: Dom's Barbershop — https://rgwebd.github.io/domsbarbershop-v2/
-- Restaurant: 13 Gypsies — https://rgwebd.github.io/13gypsies-v3/
+- Restaurant: Marker 32 — https://rgwebd.github.io/marker32/
 - Bakery: The Corner Bakery Pastelería & Market — https://rgwebd.github.io/cornerbakery-annapolis/
 - Wedding venue: Southern Charm Ranch — https://rgwebd.github.io/southerncharmranch/
 - Banquet & event venue: Kaluby's Banquet Ballroom — https://rgwebd.github.io/kalubysbanquetballroom/

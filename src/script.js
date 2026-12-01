@@ -33,18 +33,18 @@ const term=$('.term pre');if(term){const steps=$$('.steps li');const full=term.i
     if(i<lines.length)setTimeout(tick,t.trim()===''?120:340);else fin()};tick()},{threshold:.4}).observe(term)}}
 /* gallery filters */
 const gal=$('#gallery');if(gal){const cards=$$('.card',gal),chips=$$('[data-g]'),q=$('#gq'),sel=$('#gi'),cnt=$('#gcount'),empty=$('#gempty');let g='all';
- const apply=()=>{const t=(q.value||'').trim().toLowerCase(),iv=sel.value;let n=0;cards.forEach(c=>{const ok=(g==='all'||c.dataset.grp===g)&&(!iv||c.dataset.ind===iv)&&(!t||c.dataset.s.includes(t));c.hidden=!ok;if(ok)n++});cnt.textContent=`Showing ${n} of ${cards.length} concept previews`;empty.hidden=n>0};
+ const apply=()=>{const t=(q.value||'').trim().toLowerCase(),iv=sel.value;let n=0;cards.forEach(c=>{const ok=(g==='all'||c.dataset.grp===g)&&(!iv||c.dataset.ind===iv)&&(!t||c.dataset.s.includes(t));c.hidden=!ok;if(ok)n++});cnt.textContent=`Showing ${n} of ${cards.length} websites`;empty.hidden=n>0};
  chips.forEach(b=>b.addEventListener('click',()=>{g=b.dataset.g;chips.forEach(x=>x.setAttribute('aria-pressed',x===b));sel.value='';apply()}));
  q.addEventListener('input',apply);sel.addEventListener('change',()=>{if(sel.value){g='all';chips.forEach(x=>x.setAttribute('aria-pressed',x.dataset.g==='all'))}apply()});
  const h=location.hash.slice(1);if(h&&sel.querySelector(`option[value="${h}"]`)){sel.value=h}apply()}
 /* free preview form: builds a text or email to Reese */
 $$('form.pvf').forEach(f=>{const err=$('.err',f);
  const build=()=>{const v=n=>(f.elements[n]&&f.elements[n].value||'').trim();
-  if(!v('biz')||!v('link')||!v('name')||!v('phone')){err.textContent='Please fill in all four fields so Reese can build your preview and reach you.';const bad=['biz','link','name','phone'].find(n=>!v(n));f.elements[bad].focus();return null}
-  err.textContent='';return `Free website preview request\nBusiness: ${v('biz')}\nGoogle/Facebook link: ${v('link')}\nName: ${v('name')}\nPhone: ${v('phone')}`};
+  if(!v('biz')||!v('link')||!v('name')||!v('phone')){err.textContent='Please fill in all four fields so Reese can follow up with you.';const bad=['biz','link','name','phone'].find(n=>!v(n));f.elements[bad].focus();return null}
+  err.textContent='';return `${f.dataset.subj||'Free website preview request'}\nBusiness: ${v('biz')}\nLink: ${v('link')}\nName: ${v('name')}\nPhone: ${v('phone')}`};
  f._build=build;
  f.addEventListener('submit',e=>{e.preventDefault();const m=build();if(!m)return;const ios=/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)&&'ontouchend' in d;location.href=`sms:${TEL}${ios?'&':'?'}body=${encodeURIComponent(m)}`});
- $('[data-mail]',f).addEventListener('click',()=>{const m=build();if(!m)return;location.href=`mailto:${EMAIL}?subject=${encodeURIComponent('Free website preview request')}&body=${encodeURIComponent(m)}`})});
+ $('[data-mail]',f).addEventListener('click',()=>{const m=build();if(!m)return;location.href=`mailto:${EMAIL}?subject=${encodeURIComponent(f.dataset.subj||'Free website preview request')}&body=${encodeURIComponent(m)}`})});
 /* easter egg: type "live" */
 let buf='';addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea,select'))return;buf=(buf+(e.key||'')).slice(-4).toLowerCase();if(buf==='live'){buf='';
  const t=d.createElement('div');t.className='toast';t.textContent='● You just went live';t.setAttribute('role','status');d.body.appendChild(t);
@@ -72,7 +72,7 @@ function lwHTML(o,mode){const k=o.k;return `<div class="lw" data-src="${o.src}" 
 /* modal */
 const M=$('#lwm');let lastF=null;
 function closeM(){if(!M||M.hidden)return;M.hidden=true;$('.lwm-body',M).innerHTML='';d.body.classList.remove('lwm-open');lastF&&lastF.focus&&lastF.focus()}
-function openM(o){if(!M)return;lastF=d.activeElement;$('#lwm-t',M).textContent=o.title;const tg=$('.lwm-tag',M);tg.className='lwm-tag tag '+(o.tag==='live'?'live':'cp');tg.textContent=o.tag==='live'?'Live client site':'Concept preview';
+function openM(o){if(!M)return;lastF=d.activeElement;$('#lwm-t',M).textContent=o.title;
  const pg=$('.lwm-page',M);if(o.page){pg.hidden=false;pg.href=o.page;pg.textContent='Websites for '+(o.aud||'').toLowerCase()+' →'}else pg.hidden=true;
  $('.lwm-body',M).innerHTML=lwHTML(o,innerWidth<700?'phone':'desktop');M.hidden=false;d.body.classList.add('lwm-open');const lw=$('.lw',M);initLW(lw,false);mount(lw);requestAnimationFrame(()=>fit(lw));$('.lwm-x',M).focus()}
 if(M){$('.lwm-x',M).addEventListener('click',closeM);M.addEventListener('click',e=>{if(e.target===M)closeM()});
