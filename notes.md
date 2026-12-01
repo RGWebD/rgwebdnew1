@@ -20,3 +20,7 @@ Rebuild: `cat build1.py build2.py build3.py build4.py > build.py && python3 buil
 - Added free audit: homepage section, /free-audit/, 7 /audit/* pages (audit_data.py, build5.py). Sample report is anonymized.
 - Build: cat build1.py build1b.py build2.py build3.py build4.py build5.py > build.py, then move the __main__ block to the end (see history), python3 build.py.
 - Restore point: tag/branch v1-static -> e307b8f.
+
+## 2026-12-01 (later): rgwebd.com went live on Lovable project e3f9264e
+- BASE changed to https://rgwebd.com/ so canonicals/og/schema/sitemap/robots/llms on this GitHub demo point at the live domain (cross-domain canonical; avoids duplicate content).
+- 404.html: canonical replaced with robots noindex.

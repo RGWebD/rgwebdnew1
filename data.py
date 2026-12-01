@@ -1,5 +1,5 @@
 # RGWebD rebuild data. Facts from https://www.rgwebd.com (fetched 2026-11-30); see notes.md.
-BASE = "https://rgwebd.github.io/rgwebdnew1/"
+BASE = "https://rgwebd.com/"
 NAME = "RGWebD"
 LEGAL = "Reese's Remedies LLC"
 DOC = "L26000294880"

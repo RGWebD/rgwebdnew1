@@ -369,7 +369,8 @@ def notfound():
     body=f'''<section class="phero" style="min-height:60vh;display:grid;place-items:center;text-align:center"><div class="wrap"><span class="kick">404</span><h1>This page never <span class="gt">went live.</span></h1><p class="lead" style="margin:0 auto 28px">The link may be old or mistyped. Here's the way back.</p><div class="ctas" style="justify-content:center"><a class="btn pr xl" href="@/">Back to home</a><a class="btn gh xl" href="@/work/">Find your industry</a></div></div></section>'''
     page("404.html","Page not found | RGWebD","This page isn't live. Head back to RGWebD.",body,"",[],depth=0)
     p=os.path.join(OUT,"404.html"); s=open(p).read()
-    s=re.sub(r'(href|src)="\./', r'\1="/rgwebdnew1/', s); open(p,"w").write(s)
+    s=re.sub(r'(href|src)="\./', r'\1="/rgwebdnew1/', s)
+    s=re.sub(r'<link rel="canonical"[^>]*>', '<meta name="robots" content="noindex">', s); open(p,"w").write(s)
     PAGES.pop()
 
 def extras():
