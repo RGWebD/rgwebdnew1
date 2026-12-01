@@ -1,0 +1,6 @@
+clientshots/
+qa/
+shoot.log
+src_old/*.html
+src_old/*.txt
+__pycache__/
