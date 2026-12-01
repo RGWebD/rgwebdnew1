@@ -12,3 +12,11 @@ Rebuild: `cat build1.py build2.py build3.py build4.py > build.py && python3 buil
 - Form: no backend. Builds a pre-filled SMS to (904) 539-1244 (primary) or mailto rgwebd@gmail.com. Nothing stored.
 - Street address only on Contact page + JSON-LD (NAP consistent with rgwebd.com); footer shows city + ZIP.
 - No testimonials / founder story (Reese skipped idea 5).
+
+## 2026-12-01 changes
+- Swapped demos (OVR in build1.py): dental McAlpin Dental Group, auto repair Gary's Car Craft, auto body Mario's Collision Center (Augusta, GA), restaurant Marker 32. Names/cities from each demo's JSON-LD.
+- Removed Phoenix Delta / home repair (DROP). No runner-up in CSV.
+- Removed all live client sites and all "Concept preview"/"Live client site" labels (client assets deleted from docs).
+- Added free audit: homepage section, /free-audit/, 7 /audit/* pages (audit_data.py, build5.py). Sample report is anonymized.
+- Build: cat build1.py build1b.py build2.py build3.py build4.py build5.py > build.py, then move the __main__ block to the end (see history), python3 build.py.
+- Restore point: tag/branch v1-static -> e307b8f.
